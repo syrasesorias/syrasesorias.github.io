@@ -1,6 +1,6 @@
 <title>Asesorías S&R</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -46,13 +46,13 @@ section{scroll-margin-top:90px}
 
 /* HERO */
 .dark{background:var(--g800);color:var(--cream);position:relative;overflow:hidden}
-.hero{padding-top:150px;padding-bottom:96px;background:
+.hero{padding-top:150px;padding-bottom:110px;background:
   radial-gradient(60% 55% at 85% 20%,var(--glow),transparent 70%),
   radial-gradient(45% 50% at 5% 100%,rgba(46,82,66,.55),transparent 70%),var(--g800)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(243,239,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(243,239,228,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%)}
 .hero .agua{position:absolute;left:-160px;bottom:-200px;width:620px;opacity:.06;pointer-events:none}
 .hero .g{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,72px);margin:22px 0 22px;color:var(--cream)}
+.hero h1{font-size:clamp(38px,5vw,64px);margin:22px 0 22px;color:var(--cream)}
 .hero h1 em{font-style:normal;background:linear-gradient(95deg,var(--tan),#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.l{font-size:19px;color:rgba(243,239,228,.78);max-width:52ch;margin-bottom:32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -66,7 +66,7 @@ section{scroll-margin-top:90px}
 .chip-f{position:absolute;background:var(--cream);color:var(--g800);border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center}
 .chip-f small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .chip-f svg{width:22px;height:22px;color:var(--g600)}
-.f1{left:-26px;bottom:-22px}.f2{right:-10px;top:-18px}
+.f1{left:-26px;bottom:-48px}.f2{right:-10px;top:-18px}
 .hv{position:relative}
 
 /* STRIP */
@@ -152,7 +152,7 @@ section{scroll-margin-top:90px}
 .msg.u{background:var(--g600);margin-left:40px}
 .msg.a{background:rgba(217,201,160,.09);border:1px solid rgba(217,201,160,.28);margin-right:20px;margin-bottom:0}
 .msg.a small{color:var(--tan)}.msg.a ol{padding-left:20px}.msg.a li{margin-bottom:5px}
-.curso{display:grid;grid-template-columns:.6fr 1.4fr;gap:44px;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(243,239,228,.16);border-radius:26px;padding:40px}
+.curso{display:grid;grid-template-columns:1fr;gap:44px;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(243,239,228,.16);border-radius:26px;padding:40px}
 .posters{display:grid;gap:14px}.posters img{border-radius:14px;border:1px solid rgba(243,239,228,.18);box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .curso h3{font-size:clamp(30px,3.6vw,46px);margin:16px 0 12px;color:var(--cream)}
 .curso h3 em{font-style:normal;color:var(--tan)}
@@ -219,12 +219,84 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
   .wa span{display:none}.wa{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.dot{animation:none}.btn,.card{transition:none}html{scroll-behavior:auto}}
-</style>
+.tem{list-style:none;padding:8px 22px 14px}
+.tem li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(243,239,228,.12)}
+.tem li:last-child{border-bottom:0}
+.tem small{font-family:var(--mono);font-size:12px;color:var(--tan);letter-spacing:.1em;padding-top:4px}
+.tem b{display:block;font-family:var(--display);font-size:18px;font-weight:600;color:var(--cream);line-height:1.25}
+.tem span{font-size:13.5px;color:rgba(243,239,228,.68)}
+
+.strip .w{display:block}
+.strip .its{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip .w:has(.ph){display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch}
+.strip .w:has(.ph) .its{grid-template-columns:1fr;align-content:center}
+.strip .w:has(.ph) .it+.it{border-left:0;border-top:1px solid rgba(243,239,228,.1)}
+.strip .ph{margin:0;min-height:300px}.strip .ph img{width:100%;height:100%;object-fit:cover}
+.mega{font-size:clamp(40px,6.4vw,88px);line-height:1.05;margin-top:18px;color:var(--g800);letter-spacing:-.03em}
+.mega em{font-style:normal;color:var(--g600)}
+.card.reg{grid-column:span 6;flex-direction:row;gap:40px;align-items:center;background:#fff}
+.card.reg .rl{flex:1}.card.reg ul{flex:1.2;margin:0}
+.card.reg .tr{font-family:var(--display);font-size:22px;line-height:1.3;color:var(--g700);margin:10px 0 20px;font-weight:600}
+.sii-g{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.sii-l h3{font-size:34px}
+.inc{list-style:none;margin:0 0 26px}
+.inc li{padding:13px 0;border-top:1px solid rgba(243,239,228,.14)}
+.inc b{display:block;font-family:var(--display);font-size:17.5px;color:var(--cream);font-weight:600}
+.inc span{font-size:14.5px;color:rgba(243,239,228,.7)}
+.sii-brand{display:flex;gap:16px;align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid rgba(243,239,228,.14)}
+.sii-brand img{width:84px;border-radius:10px;background:#fff;padding:8px}
+.sii-brand p{font-size:12.5px;color:rgba(243,239,228,.55);margin:0}
+.rep{background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.rep .top{display:flex;align-items:center;gap:7px;padding:12px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.rep .top i{width:10px;height:10px;border-radius:50%;background:#cfc9b8}
+.rep .top span{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.rb{padding:26px 28px 24px}
+.rb small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rb .big{font-family:var(--display);font-size:clamp(40px,5vw,60px);font-weight:700;letter-spacing:-.03em;color:var(--g700);line-height:1.1;margin:4px 0 12px}
+.kp{display:flex;gap:30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.kp b{display:block;font-family:var(--display);font-size:20px}
+.rb .q{font-family:var(--display);font-size:16px;font-weight:600;margin:18px 0 14px;color:var(--g800)}
+.rr{margin-bottom:14px}.rt{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:6px}.rt b{font-family:var(--display);font-size:18px}
+.bar{height:10px;background:#E7E2D2;border-radius:99px;overflow:hidden;margin-bottom:4px}.bar i{display:block;height:100%;background:var(--g600);border-radius:99px}
+.rb .nt{font-size:12.5px;color:var(--muted);margin-top:10px;font-style:italic}
+.tram{margin-top:36px;margin-bottom:0}.tram span{background:rgba(255,255,255,.06);color:var(--cream);border-color:rgba(243,239,228,.2)}
+.vend{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vc{background:rgba(255,255,255,.05);border:1px solid rgba(243,239,228,.16);border-radius:18px;padding:22px;transition:transform .2s,background .2s}
+.vc:hover{transform:translateY(-3px);background:rgba(255,255,255,.09)}
+.vc small{font-family:var(--mono);font-size:12px;color:var(--tan);letter-spacing:.1em}
+.vc b{display:block;font-family:var(--display);font-size:19px;font-weight:600;margin:8px 0 6px;color:var(--cream)}
+.vc p{font-size:14.5px;color:rgba(243,239,228,.72);line-height:1.55;margin:0}
+@media(max-width:980px){.strip .its,.strip .w:has(.ph){grid-template-columns:1fr}.card.reg{flex-direction:column;align-items:stretch;grid-column:auto}.sii-g{grid-template-columns:1fr}.vend{grid-template-columns:1fr}.strip .ph{min-height:220px}}
+
+/* ===== RITMO DE COLOR: verde / blanco alternado ===== */
+.strip{background:#fff;color:var(--ink);border-top:0;border-bottom:1px solid var(--line)}
+.strip .it+.it{border-color:var(--line)}
+.strip .w:has(.ph) .it+.it{border-color:var(--line)}
+.strip b{color:var(--g800)}.strip span{color:var(--muted)}.strip svg{color:var(--g600)}
+#servicios .card:not(.big){background:var(--paper)}
+#servicios .head h2{color:var(--g800)}
+.band{background:var(--g700);border:0}
+.band h2{color:var(--cream)}.band p{color:rgba(243,239,228,.75)}
+.ia-w{color:var(--ink)}
+.ia-w .tag{color:var(--g600);background:#fff;border-color:var(--line)}
+.ia-w .ia-top h2{color:var(--g800)}
+.ia-w .ia-top p{color:var(--muted)}.ia-w .ia-top p strong{color:var(--g600)}
+.ia-w .vc{background:var(--paper);border-color:var(--line)}
+.ia-w .vc small{color:var(--g600)}.ia-w .vc b{color:var(--g800)}.ia-w .vc p{color:var(--muted)}
+.ia-w .curso{background:var(--paper);border-color:var(--line);box-shadow:0 24px 50px rgba(20,39,31,.06)}
+.ia-w .curso h3{color:var(--g800)}.ia-w .curso h3 em{color:var(--g600)}.ia-w .curso .sb{color:var(--muted)}
+.ia-w .chips span{background:#fff!important;color:var(--g700)!important;border-color:var(--line)!important}
+.ia-w .mod{background:#fff;border-color:var(--line)}
+.ia-w .mod small{color:var(--g600)}.ia-w .mod b{color:var(--g800)}.ia-w .mod p{color:var(--muted)}
+.ia-w .mod:last-child{border-color:var(--g600)}
+.ia-w .frase{color:var(--g800);border-left-color:var(--g600)}
+#contacto{background:var(--cream)!important}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}.flinks a{color:rgba(243,239,228,.8)}.flinks a:hover{color:#fff}</style>
 
 <div class="nav"><div class="bar">
   <a class="brand" href="#inicio"><img src="logo.png" alt="">Asesorías S&amp;R</a>
   <nav class="menu" aria-label="Principal">
-    <a href="#sii">SII</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#ia">Curso de IA</a><a href="#contacto">Contacto</a>
+    <a href="#servicios">Servicios</a><a href="cursos.html">Capacítate con nosotros</a><a href="informes.html">Estudios e Informes</a><a href="#contacto">Contacto</a>
     <a class="btn b-main" href="#contacto">Agenda tu asesoría</a>
   </nav>
 </div></div>
@@ -235,21 +307,28 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
   <img class="agua" src="logo.png" alt="">
   <div class="w g">
     <div>
-      <span class="tag"><i class="dot"></i>Enseñanza de negocios · Provincia de Huasco</span>
-      <h1>Que tu negocio crezca con <em>información</em>, no al azar.</h1>
-      <p class="l">Te ayudo a cumplir con el SII sin multas, ordenar tus números y vender más por Instagram y con inteligencia artificial. Presencial en la Provincia de Huasco y virtual para todo Chile.</p>
+      <span class="tag"><i class="dot"></i>Enseñanza empresarial · Provincia de Huasco</span>
+      <h1>Enseñamos a emprendedores y microempresas a <em>manejar su negocio</em>.</h1>
+      <p class="l">Asesorías S&amp;R es una empresa de enseñanza empresarial. Con talleres y asesorías prácticas te enseñamos a formalizar tu negocio, cumplir con el SII, ordenar tus finanzas y vender más.</p>
       <div class="cta">
-        <a class="btn b-main" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda tu diagnóstico</a>
-        <a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Escribir por WhatsApp</a>
+        <a class="btn b-main" href="#servicios">Ver qué enseñamos</a>
+        <a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20talleres%20y%20asesor%C3%ADas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Escribir por WhatsApp</a>
       </div>
-      <p class="nota">Completa el formulario y te contactamos, o escríbenos al <b>+56 9 8998 3176</b> · <b>@syrasesorias</b></p>
+      <p class="nota">Presencial en las cuatro comunas de la Provincia de Huasco y virtual para todo Chile · <b>@syrasesorias</b></p>
     </div>
     <div class="hv">
       <div class="win">
-        <div class="top"><i></i><i></i><i></i><span>diagnostico-instagram.pdf</span></div>
-        <img class="sh" src="diag-resumen.jpg" alt="Ejemplo de diagnóstico de Instagram entregado a un cliente">
+        <div class="top"><i></i><i></i><i></i><span>lo-que-te-ensenamos</span></div>
+        <ol class="tem">
+          <li><small>01</small><div><b>Formalización de empresas</b><span>Inicio de actividades, giro y estructura legal</span></div></li>
+          <li><small>02</small><div><b>SII y tributación</b><span>Boletas, facturas, F29, Renta y régimen tributario</span></div></li>
+          <li><small>03</small><div><b>Contabilidad y finanzas básicas</b><span>Ingresos, egresos, flujo de caja y precio de venta</span></div></li>
+          <li><small>04</small><div><b>Modelo de Negocios Canvas</b><span>Tus clientes y tu propuesta de valor</span></div></li>
+          <li><small>05</small><div><b>Instagram para vender</b><span>Diagnóstico, optimización y programación</span></div></li>
+          <li><small>06</small><div><b>IA para tu negocio</b><span>Curso: Tu experiencia + Inteligencia Artificial</span></div></li>
+        </ol>
       </div>
-      <div class="chip-f f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><div>Diagnóstico de tu negocio<small>Por dónde partir, paso a paso</small></div></div>
+      <div class="chip-f f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg><div>Talleres prácticos<small>Para aplicar desde el primer día</small></div></div>
       <div class="chip-f f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div>4 comunas<small>Presencial + virtual</small></div></div>
     </div>
   </div>
@@ -257,39 +336,54 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
 
 <section class="strip" aria-label="Cobertura">
   <div class="w">
+    <figure class="ph"><img src="emprendedor.jpg" alt="Emprendedora atendiendo su negocio" onerror="this.parentNode.remove()"></figure>
+    <div class="its">
     <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><b>Diagnóstico de tu negocio</b><span>Revisamos tu negocio y te decimos por dónde partir</span></div></div>
     <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Presencial</b><span>Vallenar, Freirina, Huasco y Alto del Carmen</span></div></div>
     <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>Virtual</b><span>Asesoría por videollamada para todo Chile</span></div></div>
+    </div>
   </div>
 </section>
 
 <!-- SII -->
-<section class="pad" id="sii" style="background:var(--paper)">
+<section class="dark pad" id="sii" style="background:radial-gradient(50% 40% at 10% 0%,var(--glow),transparent 70%),var(--g800)">
   <div class="w">
-    <div class="sii-box">
-      <div class="sii-logo"><img src="sii-logo.png" alt="Logo del Servicio de Impuestos Internos (SII)"></div>
-      <div>
-        <span class="tag">Consultas frecuentes</span>
-        <h2>¿Dudas con el SII?</h2>
-        <p class="sub">Escríbenos y te orientamos.</p>
-        <div class="chips"><span>Inicio de actividades</span><span>Boletas y facturas</span><span>F29</span><span>Operación Renta F22</span><span>Régimen tributario</span></div>
-        <div class="cta">
-          <a class="btn b-dark" href="https://wa.me/56989983176?text=Hola%2C%20tengo%20una%20duda%20con%20el%20SII." target="_blank" rel="noopener">Escríbenos tu duda</a>
-          <a class="btn b-line" href="#contacto">Completar formulario</a>
+    <div class="head"><div><span class="tag">Estudios e informes · SII</span><h2 style="color:var(--cream)">Sabe cuánto vas a pagar de impuestos, antes de que llegue el plazo</h2></div><p>Revisamos lo que el SII tiene registrado de tu negocio y te lo entregamos en un informe claro, con tus números y lo que te toca pagar.</p></div>
+    <div class="sii-g">
+      <div class="sii-l">
+        <h3>Informe Resumen SII</h3>
+        <p>Un resumen de tu empresa ante el Servicio de Impuestos Internos, en pocas láminas.</p>
+        <ul class="inc">
+          <li><b>Tu empresa ante el SII</b><span>Régimen tributario, inicio de actividades, giros y facturación electrónica.</span></li>
+          <li><b>Resumen anual</b><span>Ingresos, gastos, IVA remanente y utilidad del período.</span></li>
+          <li><b>Compras por tipo</b><span>Cómo clasifica el SII cada factura y cuánto IVA recuperas.</span></li>
+          <li><b>Cuánto vas a pagar</b><span>Tasa de impuesto, PPM pagados y qué esperar en la Operación Renta.</span></li>
+        </ul>
+        <div class="cta"><a class="btn b-main" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20mi%20Informe%20Resumen%20SII." target="_blank" rel="noopener">Quiero mi informe</a><a class="btn b-ghost" href="informes.html">Ver estudios e informes</a><a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20tengo%20una%20duda%20con%20el%20SII." target="_blank" rel="noopener">Consultar una duda</a></div>
+        <div class="sii-brand"><img src="sii-logo.png" alt="Logo del Servicio de Impuestos Internos (SII)"><p>Asesorías S&amp;R es una asesoría independiente y no forma parte del Servicio de Impuestos Internos.</p></div>
+      </div>
+      <div class="rep">
+        <div class="top"><i></i><i></i><i></i><span>resumen-sii · ejemplo ilustrativo</span></div>
+        <div class="rb">
+          <small>Utilidad del período</small>
+          <div class="big">$8.000.000</div>
+          <div class="kp"><div><small>Ingresos</small><b>$12.000.000</b></div><div><small>Egresos</small><b>$4.000.000</b></div></div>
+          <p class="q">Mismo negocio, tres regímenes tributarios: cuánto impuesto de primera categoría pagarías</p>
+          <div class="rg"><div class="rr"><div class="rt"><span>Pro Pyme Transparente</span><b>$0</b></div><div class="bar"><i style="width:2%"></i></div><small>Tasa 0%</small></div>
+          <div class="rr"><div class="rt"><span>Pro Pyme General</span><b>$1.000.000</b></div><div class="bar"><i style="width:46%"></i></div><small>Tasa 12,5% · transitoria 2025–2027</small></div>
+          <div class="rr"><div class="rt"><span>Semi Integrado</span><b>$2.160.000</b></div><div class="bar"><i style="width:100%"></i></div><small>Tasa 27%</small></div></div>
+          <p class="nt">Cifras de ejemplo para explicar el cálculo. Tu informe usa los datos reales de tu negocio.</p>
         </div>
-        <p class="aviso">Asesorías S&amp;R es una asesoría independiente y no forma parte del Servicio de Impuestos Internos.</p>
       </div>
     </div>
+    <div class="chips tram"><span>Inicio de actividades</span><span>Boletas y facturas electrónicas</span><span>Formulario F29</span><span>Operación Renta F22</span><span>Régimen tributario</span></div>
   </div>
 </section>
 
 <!-- SERVICIOS -->
-<section class="pad" id="servicios" style="background:var(--cream)">
+<section class="pad" id="servicios" style="background:#fff">
   <div class="w">
-    <div class="head">
-      <div><span class="tag">Servicios</span><h2>Lo que más piden los emprendedores</h2></div>
-      <p>Elige el servicio que necesitas hoy y agenda por WhatsApp. Cada asesoría es práctica: trabajamos con tu propio negocio.</p>
-    </div>
+    <div class="head"><div><span class="tag">Lo que más piden</span><h2 class="mega">Orientación y <em>acompañamiento</em></h2></div><p>Elige el servicio que necesitas hoy y agenda por WhatsApp. Cada asesoría es práctica: trabajamos con tu propio negocio.</p></div>
     <div class="bento">
       <article class="card big">
         <span class="badge">Más requerido</span>
@@ -305,54 +399,13 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
         <ul><li>Diagnóstico de tu cuenta actual</li><li>Perfil, biografía y destacadas que venden</li><li>Feed de productos y calendario de publicaciones</li><li>Plan de 90 días con metas medibles</li></ul>
         <a class="btn b-main" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20optimizar%20y%20programar%20mi%20Instagram." target="_blank" rel="noopener">Quiero esta asesoría</a>
       </article>
-      <article class="card sm">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></div>
+      <article class="card reg">
+        <div class="rl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></div>
         <h3>Tu negocio en regla</h3>
-        <ul><li>Formalización de empresas<small>Inicio de actividades, giro y estructura legal.</small></li><li>Planificación tributaria<small>Pro Pyme, Pro Pyme Transparente o Semi Integrado.</small></li><li>Postulación a fondos SERCOTEC<small>Idea, presupuesto y formulario bien preparados.</small></li></ul>
-        <a class="btn b-dark" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20formalizar%20mi%20negocio." target="_blank" rel="noopener">Consultar</a>
+        <p class="tr">Con tu negocio en regla no tienes multas y puedes trabajar tranquilo.</p>
+        <a class="btn b-dark" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20formalizar%20mi%20negocio." target="_blank" rel="noopener">Consultar</a></div>
+        <ul><li>Formalización de empresas<small>Inicio de actividades, giro y estructura legal.</small></li><li>Planificación tributaria<small>Pro Pyme, Pro Pyme Transparente o Semi Integrado.</small></li><li>Postulación a fondos SERCOTEC<small>Idea, presupuesto y formulario bien preparados.</small></li><li>Sin multas ni sorpresas<small>Plazos, boletas, facturas y declaraciones al día.</small></li></ul>
       </article>
-      <article class="card sm">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-        <h3>Decisiones con respaldo</h3>
-        <ul><li>Orientación contable y financiera para emprendedores<small>Ingresos, egresos, flujo de caja y respaldos.</small></li><li>Cálculo de precio de venta<small>Costos reales, margen y punto de equilibrio.</small></li><li>Diagnósticos empresariales<small>Situación actual y prioridades para avanzar.</small></li></ul>
-        <a class="btn b-dark" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20ordenar%20los%20n%C3%BAmeros%20de%20mi%20negocio." target="_blank" rel="noopener">Consultar</a>
-      </article>
-      <article class="card sm">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
-        <h3>Clientes que te encuentran</h3>
-        <ul><li>Piezas gráficas y catálogo de ventas<small>Material visual para redes y WhatsApp.</small></li><li>Modelo de Negocios Canvas<small>Segmento de clientes y propuesta de valor.</small></li><li>IA generativa aplicada a tu emprendimiento<small>Herramientas para producir y vender más.</small></li></ul>
-        <a class="btn b-dark" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20vender%20m%C3%A1s%20con%20mi%20negocio." target="_blank" rel="noopener">Consultar</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- TRABAJOS -->
-<section class="dark pad" id="trabajos" style="background:var(--g800)">
-  <div class="w">
-    <div class="head"><div><span class="tag">Ejemplos de nuestro trabajo</span><h2 style="color:var(--cream)">Así trabajamos con nuestros clientes</h2></div></div>
-    <div class="cs">
-      <div>
-        <span class="tag">Diagnóstico de Instagram · Funeraria y recuerdos para mascotas</span>
-        <h3>De una cuenta con audiencia que no vendía, a un plan de 90 días</h3>
-        <p class="t">Analizamos 43 publicaciones de una funeraria y tienda de recuerdos para mascotas. Detectamos por qué la cuenta no vendía y entregamos una propuesta concreta para convertirla en un canal de ventas.</p>
-        <ul><li>Cifras de la cuenta comparadas con un referente local</li><li>Análisis del perfil, el feed y la constancia de publicación</li><li>Nueva biografía, destacadas y feed de productos</li><li>Embudo de venta y plan de acción a 90 días con metas</li></ul>
-        <a class="btn b-main" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20de%20mi%20Instagram." target="_blank" rel="noopener">Quiero un diagnóstico de mi Instagram</a>
-      </div>
-      <div class="shots">
-        <figure class="wide"><img src="diag-resumen.jpg" alt="Lámina de resumen: la cuenta tiene audiencia pero no está vendiendo, con cuatro cifras clave"></figure>
-        <figure><img src="diag-feed.jpg" alt="Lámina: un feed que se reconoce y lleva a WhatsApp"></figure>
-        <figure><img src="diag-plan.jpg" alt="Lámina: plan de 90 días para transformar la cuenta"></figure>
-      </div>
-    </div>
-    <div class="row-h">
-      <div><span class="tag">Piezas gráficas</span><h3>Material para redes y WhatsApp, con tu identidad</h3></div>
-      <a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20cotizar%20piezas%20gr%C3%A1ficas." target="_blank" rel="noopener">Cotizar piezas gráficas</a>
-    </div>
-    <div class="pz">
-      <figure><img src="pieza-vende-mas.jpg" alt="Pieza gráfica: Ordena tu negocio. Vende más."><figcaption><b>Publicación de captación</b> · contabilidad, precios y fondos</figcaption></figure>
-      <figure><img src="pieza-orden.jpg" alt="Pieza gráfica: Tu negocio, en orden y creciendo"><figcaption><b>Afiche de servicios</b> · gestión, formalización y SII</figcaption></figure>
-      <figure><img src="pieza-sii.jpg" alt="Pieza gráfica: ¿Dudas con el SII?"><figcaption><b>Promoción de servicio</b> · asesoría SII</figcaption></figure>
     </div>
   </div>
 </section>
@@ -360,31 +413,28 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
 <section class="band">
   <div class="w">
     <div><h2>¿Quieres ordenar y hacer crecer tu negocio?</h2><p>Completa el formulario y te contactamos para agendar tu diagnóstico.</p></div>
-    <div class="cta"><a class="btn b-dark" href="#contacto">Agenda tu diagnóstico</a><a class="btn b-line" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20mi%20negocio." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+    <div class="cta"><a class="btn b-main" href="#contacto">Agenda tu diagnóstico</a><a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20mi%20negocio." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
   </div>
 </section>
 
 <!-- IA -->
-<section class="dark pad" id="ia" style="background:radial-gradient(50% 40% at 90% 0%,var(--glow),transparent 70%),var(--g900)">
+<section class="pad ia-w" id="ia" style="background:#fff">
   <div class="w">
     <div class="ia-top">
       <div>
-        <span class="tag">Inteligencia artificial generativa</span>
-        <h2>Herramientas de IA para vender más</h2>
-        <p>Con la IA generativa, <strong>un emprendedor que trabaja solo puede crear contenido, responder clientes y analizar sus ventas en una fracción del tiempo</strong>. Te enseñamos a usar las herramientas correctas para conseguir más clientes y cerrar más ventas.</p>
+        <span class="tag">Inteligencia artificial para tu negocio</span>
+        <h2>Usa la IA en tu negocio para crecer y vender más</h2>
+        <p>La IA generativa le da a un emprendedor que trabaja solo la capacidad de un equipo: <strong>más contenido, más respuestas rápidas a clientes y más ofertas que venden</strong>. Te enseñamos a usarla paso a paso, aplicada a tus propias ventas.</p>
       </div>
-      <div class="chat" aria-label="Ejemplo de uso de IA generativa para vender">
-        <div class="pts"><i></i><i></i><i></i></div>
-        <div class="msg u"><small>Emprendedor</small>Tengo una panadería en Vallenar. Escríbeme 3 ideas de publicaciones para Instagram esta semana, con un texto corto y una llamada a pedir por WhatsApp.</div>
-        <div class="msg a"><small>IA generativa</small><ol><li>Lunes: "El pan sale a las 7:00. Resérvalo por WhatsApp y pásalo a buscar caliente."</li><li>Miércoles: video del amasado con el texto "Así empieza cada marraqueta".</li><li>Viernes: empanadas para el fin de semana, pedidos hasta el sábado a las 12:00.</li></ol></div>
+      <div class="vend">
+        <div class="vc"><small>01</small><b>Contenido que vende</b><p>Publicaciones, textos y guiones para tus redes en minutos.</p></div>
+        <div class="vc"><small>02</small><b>Atención más rápida</b><p>Mensajes y cotizaciones listos para enviar a tus clientes.</p></div>
+        <div class="vc"><small>03</small><b>Ofertas y promociones</b><p>Ideas de campañas según tu temporada y tu público.</p></div>
+        <div class="vc"><small>04</small><b>Análisis de tus ventas</b><p>Descubre qué se vende más y dónde puedes mejorar.</p></div>
       </div>
     </div>
     <div class="curso" id="curso">
-      <div class="posters">
-        <img src="curso-ia-story.jpg" alt="Afiche del curso Tu experiencia + Inteligencia Artificial, programa de inducción nivel básico">
-        <img src="curso-ia-modulos.jpg" alt="Afiche con los cinco módulos del curso de IA paso a paso">
-      </div>
-      <div>
+            <div>
         <span class="tag">Curso · Programa de inducción · Nivel básico</span>
         <h3>Tu experiencia + <em>Inteligencia Artificial</em></h3>
         <p class="sb">Aprende a usar la IA en tu trabajo, paso a paso. Pensado para profesionales +45 y emprendedores, sin conocimientos previos.</p>
@@ -398,8 +448,8 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
         </div>
         <p class="frase">No se trata de competir con la tecnología: se trata de usarla a tu favor.</p>
         <div class="cta">
-          <a class="btn b-main" href="https://claude.ai/artifact/Es1THzfxjiLKy8Hp5Pm9U6" target="_blank" rel="noopener">Ver el curso completo · $20.000</a>
-          <a class="btn b-ghost" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20inscribirme%20en%20el%20curso%20Tu%20experiencia%20%2B%20Inteligencia%20Artificial." target="_blank" rel="noopener">Inscríbete en el curso</a>
+          <a class="btn b-dark" href="cursos.html">Ver cursos y capacitaciones</a>
+          <a class="btn b-line" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20del%20curso%20de%20IA."  target="_blank" rel="noopener">Quiero más información</a>
         </div>
       </div>
     </div>
@@ -454,7 +504,7 @@ footer em{font-style:normal;color:var(--tan);font-family:var(--display)}
 </section>
 </main>
 
-<footer><div class="w"><span>© 2026 Asesorías S&amp;R · Provincia de Huasco, Región de Atacama</span><em>Aprender. Crecer. Emprender.</em></div></footer>
+<footer><div class="w"><div class="flinks"><a href="cursos.html">Capacítate con nosotros</a><a href="informes.html">Estudios e Informes</a></div><span>© 2026 Asesorías S&amp;R · Provincia de Huasco, Región de Atacama</span><em>Aprender. Crecer. Emprender.</em></div></footer>
 
 <a class="wa" href="https://wa.me/56989983176?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>Escríbenos</span></a>
 
