@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seebastianvega.github.io/asesorias-sr/sitemap.xml
