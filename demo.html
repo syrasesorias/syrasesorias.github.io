@@ -58,6 +58,7 @@ textarea{min-height:92px;resize:vertical}
 </head>
 <body>
 <header><img src="logo.png" alt="" onerror="this.remove()"><b>Primeros pasos con IA · Módulo 1 gratis</b><a href="cursos.html" style="color:var(--gold)">Volver al sitio</a><a class="hbuy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Comprar curso completo · $25.000</a><div class="pg"><span id="pt"></span><i><span id="pb"></span></i></div></header>
+<p style="margin:0;padding:10px 16px;text-align:center;background:#F2ECDF;border-bottom:1px solid #E4DAC5">Para comprar el curso completo: En Mercado Pago escribe el monto: <b>$25.000</b>.</p>
 <div class="lay"><nav id="nav" aria-label="Contenido del curso"></nav><main id="main"></main></div>
 <script>
 const M=[];
@@ -102,7 +103,7 @@ function show(){
  if(l.sheet)h+=`<div class="box"><h2 style="margin-top:0">Hoja de trabajo</h2>${field('s1','Tarea elegida','input')}${field('s2','Herramienta','input')}${field('s3','Tiempo antes','input')}${field('s4','Tiempo con IA','input')}${field('s5','Qué corregí')}</div>`;
  if(j===m.l.length-1)h+=`<h2>Ficha del módulo</h2><div class="pr"><p style="margin:0 0 10px"><strong>${esc(m.sheet)}</strong></p><button type="button" data-copy="${esc('Módulo '+(i+1)+': '+m.t+'\n'+m.sheet)}">Copiar ficha</button></div>`;
  h+=`<p class="close">La IA propone, tú validas.</p><div class="acts"><button type="button" data-step="-1"${p?'':' disabled'}>Anterior</button><button type="button" id="done" class="${S.done[k]?'ok':''}">${S.done[k]?'✓ Completada':'Marcar como completada'}</button><button type="button" class="pri" data-step="1"${p<flat.length-1?'':' disabled'}>Siguiente</button></div>`;
- if(j===m.l.length-1||flat.every(x=>S.done[x]))h+=`<div class="box" style="background:var(--night);color:#fff"><h2 style="margin-top:0;color:var(--gold)">¿Quieres los 6 módulos?</h2><p>26 lecciones, agentes, skills, integraciones y proyecto final. $25.000 IVA incluido.</p><p><a class="buy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Pagar con Mercado Pago</a><a class="buy" data-wa href="https://wa.me/56989983176" target="_blank" rel="noopener">Ya pagué: pedir mi clave</a></p></div>`;
+ if(j===m.l.length-1||flat.every(x=>S.done[x]))h+=`<div class="box" style="background:var(--night);color:#fff"><h2 style="margin-top:0;color:var(--gold)">¿Quieres los 6 módulos?</h2><p>26 lecciones, agentes, skills, integraciones y proyecto final. $25.000 IVA incluido.</p><p style="font-size:22px">En Mercado Pago escribe el monto: <b>$25.000</b></p><p><a class="buy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Pagar con Mercado Pago</a><a class="buy" data-wa href="https://wa.me/56989983176" target="_blank" rel="noopener">Ya pagué: pedir mi clave</a></p></div>`;
  h+=`<p class="note" style="margin-top:28px">Tus respuestas y avance quedan solo en este navegador. <button type="button" id="rs">Reiniciar prueba</button></p>`;
  $('main').innerHTML=h;nav();
 }
