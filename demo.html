@@ -53,10 +53,11 @@ textarea{min-height:92px;resize:vertical}
 .note{font-size:14px;color:var(--mute)}
 .buy{display:inline-block;margin:0 10px 10px 0;padding:11px 18px;border-radius:6px;background:var(--gold);color:var(--night);font-weight:700;text-decoration:none}
 @media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}nav{order:2}.pg{margin-left:0;width:100%}}
+#gate{position:fixed;inset:0;z-index:9;background:rgba(12,24,34,.94);overflow:auto;padding:20px;display:flex}#gate[hidden]{display:none}#gf{margin:auto;background:var(--bg);color:var(--ink);border-radius:12px;padding:26px;max-width:440px;width:100%}#gf h2{margin:0}#gf .ck2{display:flex;gap:10px;font-weight:400;font-size:14px;line-height:1.4}#gf .ck2 input{width:auto;margin-top:3px}#gf button{width:100%;margin-top:16px}.hbuy{background:var(--gold);color:var(--night);padding:9px 16px;border-radius:6px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="" onerror="this.remove()"><b>Primeros pasos con IA · Módulo 1 gratis</b><a href="cursos.html" style="color:var(--gold)">Volver al sitio</a><div class="pg"><span id="pt"></span><i><span id="pb"></span></i></div></header>
+<header><img src="logo.png" alt="" onerror="this.remove()"><b>Primeros pasos con IA · Módulo 1 gratis</b><a href="cursos.html" style="color:var(--gold)">Volver al sitio</a><a class="hbuy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Comprar curso completo · $25.000</a><div class="pg"><span id="pt"></span><i><span id="pb"></span></i></div></header>
 <div class="lay"><nav id="nav" aria-label="Contenido del curso"></nav><main id="main"></main></div>
 <script>
 const M=[];
@@ -101,7 +102,7 @@ function show(){
  if(l.sheet)h+=`<div class="box"><h2 style="margin-top:0">Hoja de trabajo</h2>${field('s1','Tarea elegida','input')}${field('s2','Herramienta','input')}${field('s3','Tiempo antes','input')}${field('s4','Tiempo con IA','input')}${field('s5','Qué corregí')}</div>`;
  if(j===m.l.length-1)h+=`<h2>Ficha del módulo</h2><div class="pr"><p style="margin:0 0 10px"><strong>${esc(m.sheet)}</strong></p><button type="button" data-copy="${esc('Módulo '+(i+1)+': '+m.t+'\n'+m.sheet)}">Copiar ficha</button></div>`;
  h+=`<p class="close">La IA propone, tú validas.</p><div class="acts"><button type="button" data-step="-1"${p?'':' disabled'}>Anterior</button><button type="button" id="done" class="${S.done[k]?'ok':''}">${S.done[k]?'✓ Completada':'Marcar como completada'}</button><button type="button" class="pri" data-step="1"${p<flat.length-1?'':' disabled'}>Siguiente</button></div>`;
- if(j===m.l.length-1||flat.every(x=>S.done[x]))h+=`<div class="box" style="background:var(--night);color:#fff"><h2 style="margin-top:0;color:var(--gold)">¿Quieres los 6 módulos?</h2><p>26 lecciones, agentes, skills, integraciones y proyecto final. $25.000 IVA incluido.</p><p><a class="buy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Pagar con Mercado Pago</a><a class="buy" href="https://wa.me/56989983176?text=Hola%2C%20prob%C3%A9%20el%20M%C3%B3dulo%201%20y%20quiero%20el%20curso%20Primeros%20pasos%20con%20IA." target="_blank" rel="noopener">Consultar por WhatsApp</a></p></div>`;
+ if(j===m.l.length-1||flat.every(x=>S.done[x]))h+=`<div class="box" style="background:var(--night);color:#fff"><h2 style="margin-top:0;color:var(--gold)">¿Quieres los 6 módulos?</h2><p>26 lecciones, agentes, skills, integraciones y proyecto final. $25.000 IVA incluido.</p><p><a class="buy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Pagar con Mercado Pago</a><a class="buy" data-wa href="https://wa.me/56989983176" target="_blank" rel="noopener">Ya pagué: pedir mi clave</a></p></div>`;
  h+=`<p class="note" style="margin-top:28px">Tus respuestas y avance quedan solo en este navegador. <button type="button" id="rs">Reiniciar prueba</button></p>`;
  $('main').innerHTML=h;nav();
 }
@@ -119,6 +120,28 @@ document.addEventListener('click',async e=>{
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.ans[k]=e.target.value;save();if(k.startsWith('b-'))$('out').textContent=built()||'Tu instrucción aparecerá aquí.'});
 if(!flat.includes(S.at))S.at='0-0';
 show();
+</script>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><form id="gf">
+<h2 id="gt">Prueba gratis el Módulo 1</h2><p>Déjanos tus datos y entra de inmediato.</p>
+<label for="gn">Nombre y apellido</label><input id="gn" name="Nombre" autocomplete="name" required>
+<label for="ge">Correo</label><input id="ge" name="Correo" type="email" autocomplete="email" required>
+<label for="gw">WhatsApp (con código de país)</label><input id="gw" name="WhatsApp" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" pattern="[+0-9 ()-]{8,}" required>
+<label for="gp">País</label><input id="gp" name="Pais" autocomplete="country-name" value="Chile" required>
+<label class="ck2"><input type="checkbox" required> Autorizo a Asesorías S&amp;R a guardar estos datos y contactarme por este curso.</label>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<button class="pri">Entrar al Módulo 1</button><p class="note">El formulario se envía mediante el servicio FormSubmit. <a href="cursos.html">Volver al sitio</a></p></form></div>
+<script>
+(()=>{const g=document.getElementById('gate'),get=()=>{try{return JSON.parse(localStorage.getItem('alumno'))}catch(e){return null}};
+let me=get();
+const wa=()=>{const t='Hola, ya pagué el curso Primeros pasos con IA y quiero mi clave.'+(me?' Nombre: '+me.Nombre+'. Correo: '+me.Correo+'. WhatsApp: '+me.WhatsApp+'. País: '+me.Pais+'.':'');return 'https://wa.me/56989983176?text='+encodeURIComponent(t)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(a)a.href=wa()},true);
+const lock=on=>{g.hidden=!on;document.body.style.overflow=on?'hidden':'';document.querySelector('.lay').inert=on;document.querySelector('header').inert=on};
+lock(!me);
+document.getElementById('gf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d._honey)return;delete d._honey;me=d;
+ try{localStorage.setItem('alumno',JSON.stringify(d))}catch(x){}
+ fetch('https://formsubmit.co/ajax/syrv.asesorias@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo interesado: prueba del curso de IA',_template:'table'})}).catch(()=>{});
+ lock(false)};
+})();
 </script>
 </body>
 </html>
