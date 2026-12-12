@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba gratis · Primeros pasos con IA | Asesorías S&amp;R</title>
+<meta name="description" content="Prueba gratis el Módulo 1 del curso Primeros pasos con IA de Asesorías S&amp;R: lecciones, ejemplos para copiar y ejercicios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0C1822;--navy:#1A3A52;--gold:#D4AF37;--gold2:#86691D;--bg:#FAF7F0;--card:#fff;--ink:#1A2B3A;--mute:#5E6873;--line:#E4DAC5;--ok:#1F7A52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:600}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+header{background:var(--night);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font:700 22px "Cormorant Garamond",serif}
+header img{width:40px;height:40px}
+.pg{margin-left:auto;min-width:200px;font-size:14px}
+.pg i{display:block;height:7px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:4px;overflow:hidden}
+.pg i span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+nav details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+nav summary{cursor:pointer;padding:11px 14px;font-weight:700;color:var(--navy);line-height:1.3}
+nav summary small{display:block;font-weight:400;color:var(--mute)}
+nav button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-radius:0;font-weight:400;font-size:15px;line-height:1.3;align-items:center}
+nav button[aria-current=true]{background:#F2ECDF;box-shadow:inset 3px 0 0 var(--gold)}
+.ck{flex:none;width:18px;height:18px;border:1.5px solid var(--mute);border-radius:50%;display:grid;place-items:center;font-size:12px}
+.ck.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.slide{background:radial-gradient(70% 90% at 80% 40%,#1A3A52,transparent 75%),var(--night);color:#fff;border-radius:10px;padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.slide .k{color:var(--gold);font-weight:700;font-size:15px;margin:0}
+.slide h1{font-size:clamp(30px,4vw,46px);margin:8px 0 12px;max-width:18ch}
+.slide p.lead{font-size:20px;color:#D9E0E6;margin:0;max-width:52ch}
+.slide .n{position:absolute;right:28px;bottom:-18px;font:700 150px/1 "Cormorant Garamond",serif;color:rgba(212,175,55,.22)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.cards div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:14px 16px}
+.cards b{display:block;color:var(--navy);font:700 22px "Cormorant Garamond",serif}
+.cards span{font-size:16px;color:var(--mute)}
+h2{font-size:28px;color:var(--navy);margin:26px 0 8px}
+.pr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:12px 0}
+.pr blockquote{margin:0 0 10px;font-style:italic}
+.box{background:#F2ECDF;border-radius:8px;padding:18px 20px;margin-top:20px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+textarea,input{width:100%;font:inherit;padding:10px 12px;border:1px solid #CDBF9C;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.out{white-space:pre-wrap;background:#fff;border:1px dashed #CDBF9C;border-radius:6px;padding:12px;margin:12px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.close{font:700 22px "Cormorant Garamond",serif;color:var(--gold2);margin-top:22px}
+.note{font-size:14px;color:var(--mute)}
+.buy{display:inline-block;margin:0 10px 10px 0;padding:11px 18px;border-radius:6px;background:var(--gold);color:var(--night);font-weight:700;text-decoration:none}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}nav{order:2}.pg{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="" onerror="this.remove()"><b>Primeros pasos con IA · Módulo 1 gratis</b><a href="cursos.html" style="color:var(--gold)">Volver al sitio</a><div class="pg"><span id="pt"></span><i><span id="pb"></span></i></div></header>
+<div class="lay"><nav id="nav" aria-label="Contenido del curso"></nav><main id="main"></main></div>
+<script>
+const M=[];
+const mod=(t,sheet)=>M.push({t,sheet,l:[]});
+const L=(t,min,lead,o={})=>M[M.length-1].l.push({t,min,lead,...o});
+
+mod('Fundamentos de IA generativa','Rol · Contexto · Tarea · Formato · Material');
+L('Por qué importa la productividad',6,'No se trata de reemplazar tu criterio, sino de liberar tiempo para usarlo. Tomemos como ejemplo lo que pasa en Chile.',{head:'El caso de Chile',c:[['CNEP','Advierte un estancamiento prolongado de la productividad y recomienda acelerar la adopción tecnológica, sobre todo en pymes y regiones.'],['OCDE','Chile está bajo el promedio de productividad por hora trabajada; la IA es una palanca para cerrar la brecha.'],['Para ti','Quien domina estas herramientas entrega más valor por hora. Piensa en un informe que antes te tomaba una tarde.']],task:'¿Se parece a lo que pasa en tu país? ¿Qué tarea de tu trabajo te toma más tiempo del que debería?'});
+L('Conceptos clave',8,'No necesitas ser técnico, pero sí entender seis palabras.',{c:[['Modelo (LLM)','Predice la respuesta más probable. Redacta y razona, pero no “sabe”.'],['Token','Cerca de 3/4 de palabra. Define costo y límites de largo.'],['Ventana de contexto','Lo que el modelo considera a la vez. Si se excede, pierde información.'],['Prompt','La instrucción que le das. Pedido claro, mejor respuesta.'],['Alucinación','Respuesta convincente pero falsa. Verifica cifras y citas.'],['Fecha de corte','Último dato de entrenamiento. Para lo actual, usa búsqueda web.']],task:'Pregunta a un asistente por un dato reciente sin búsqueda web. ¿Qué respondió? ¿Advirtió su límite?'});
+L('Cómo escribir una buena instrucción',9,'Esta es la lección más importante del curso: cómo pedir.',{ph:'Un ejemplo en una localidad de Chile: Huasco',c:[['1. Rol','¿Desde dónde responde?'],['2. Contexto','¿Para quién es y para qué sirve?'],['3. Tarea','¿Qué verbo? Uno claro.'],['4. Formato','¿Qué largo, tono y forma?'],['5. Material','¿Con qué insumo trabaja?']],p:['Actúa como asesor de relacionamiento comunitario. Mi cliente es una empresa minera en Huasco que debe informar a una junta de vecinos sobre un nuevo proyecto. Redacta una carta de invitación a reunión informativa, en tono cercano y formal, de máximo 200 palabras.'],builder:true});
+L('Límites y uso responsable',5,'La IA acelera, pero tú firmas.',{c:[['Verifica','Cifras, normativa y nombres se revisan siempre antes de enviar.'],['Cuida los datos','No subas datos personales o confidenciales a cuentas no corporativas.'],['Responde tú','El resultado es responsabilidad del profesional, no de la herramienta.']],task:'Anota un dato de tu trabajo que nunca subirías a una cuenta personal.'});
+L('Práctica',6,'Comprueba la diferencia que hace una buena instrucción.',{p:['Escribe un correo a mi cliente.','Actúa como [tu rol]. Mi cliente es [quién] y necesita [para qué]. Redacta un correo que [tarea], en tono [tono], de máximo [largo]. Usa este material: [pega el texto].'],task:'Ejecuta los dos prompts en tu asistente. ¿Qué cambió en tono, precisión y largo?'});
+
+const KEY='demo-ia-m1';
+let S={done:{},ans:{},at:'0-0'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const flat=M.flatMap((m,i)=>m.l.map((l,j)=>i+'-'+j));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const field=(k,label,tag='textarea')=>`<label for="f-${k}">${label}</label>`+(tag==='input'?`<input id="f-${k}" data-k="${k}" value="${esc(S.ans[k]||'')}">`:`<textarea id="f-${k}" data-k="${k}">${esc(S.ans[k]||'')}</textarea>`);
+const PARTS=[['rol','Rol'],['ctx','Contexto'],['tar','Tarea'],['for','Formato'],['mat','Material']];
+const built=()=>PARTS.map(([k])=>(S.ans['b-'+k]||'').trim()).filter(Boolean).join('\n');
+
+function nav(){
+ const [ci]=S.at.split('-').map(Number);
+ $('nav').innerHTML=M.map((m,i)=>{const d=m.l.filter((l,j)=>S.done[i+'-'+j]).length;
+ return `<details${i===ci?' open':''}><summary>Módulo ${i+1}<small>${esc(m.t)} · ${d}/${m.l.length}</small></summary>${m.l.map((l,j)=>{const k=i+'-'+j;return `<button type="button" data-go="${k}" aria-current="${k===S.at}"><span class="ck${S.done[k]?' d':''}">${S.done[k]?'✓':''}</span>${esc(l.t)}</button>`}).join('')}</details>`}).join('');
+ const n=flat.filter(k=>S.done[k]).length;
+ $('pt').textContent=`${n} de ${flat.length} lecciones completadas`;
+ $('pb').style.width=(n/flat.length*100)+'%';
+}
+function show(){
+ const [i,j]=S.at.split('-').map(Number),m=M[i],l=m.l[j],p=flat.indexOf(S.at),k=S.at;
+ let h=`<section class="slide"><p class="k">Módulo ${i+1} · Lección ${j+1} de ${m.l.length} · ${l.min} min</p><h1>${esc(l.t)}</h1><p class="lead">${esc(l.lead)}</p><span class="n" aria-hidden="true">${i+1}</span></section>`;
+ if(l.head)h+=`<h2>${esc(l.head)}</h2>`;
+ if(l.c)h+=`<div class="cards">${l.c.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`;
+ if(l.p)h+=`<h2>${esc(l.ph||'Prompts para copiar')}</h2>`+l.p.map(x=>`<div class="pr"><blockquote>${esc(x)}</blockquote><button type="button" data-copy="${esc(x)}">Copiar</button></div>`).join('');
+ if(l.note)h+=`<p class="note">${esc(l.note)}</p>`;
+ if(l.builder)h+=`<div class="box"><h2 style="margin-top:0">Arma tu instrucción</h2>${PARTS.map(([a,b])=>field('b-'+a,b,'input')).join('')}<div class="out" id="out">${esc(built()||'Tu instrucción aparecerá aquí.')}</div><button type="button" id="cb">Copiar mi instrucción</button></div>`;
+ if(l.task)h+=`<div class="box"><h2 style="margin-top:0">Tu turno</h2>${field(k,esc(l.task))}</div>`;
+ if(l.sheet)h+=`<div class="box"><h2 style="margin-top:0">Hoja de trabajo</h2>${field('s1','Tarea elegida','input')}${field('s2','Herramienta','input')}${field('s3','Tiempo antes','input')}${field('s4','Tiempo con IA','input')}${field('s5','Qué corregí')}</div>`;
+ if(j===m.l.length-1)h+=`<h2>Ficha del módulo</h2><div class="pr"><p style="margin:0 0 10px"><strong>${esc(m.sheet)}</strong></p><button type="button" data-copy="${esc('Módulo '+(i+1)+': '+m.t+'\n'+m.sheet)}">Copiar ficha</button></div>`;
+ h+=`<p class="close">La IA propone, tú validas.</p><div class="acts"><button type="button" data-step="-1"${p?'':' disabled'}>Anterior</button><button type="button" id="done" class="${S.done[k]?'ok':''}">${S.done[k]?'✓ Completada':'Marcar como completada'}</button><button type="button" class="pri" data-step="1"${p<flat.length-1?'':' disabled'}>Siguiente</button></div>`;
+ if(j===m.l.length-1||flat.every(x=>S.done[x]))h+=`<div class="box" style="background:var(--night);color:#fff"><h2 style="margin-top:0;color:var(--gold)">¿Quieres los 6 módulos?</h2><p>26 lecciones, agentes, skills, integraciones y proyecto final. $25.000 IVA incluido.</p><p><a class="buy" href="https://link.mercadopago.cl/syr#PAY25000" target="_blank" rel="noopener">Pagar con Mercado Pago</a><a class="buy" href="https://wa.me/56989983176?text=Hola%2C%20prob%C3%A9%20el%20M%C3%B3dulo%201%20y%20quiero%20el%20curso%20Primeros%20pasos%20con%20IA." target="_blank" rel="noopener">Consultar por WhatsApp</a></p></div>`;
+ h+=`<p class="note" style="margin-top:28px">Tus respuestas y avance quedan solo en este navegador. <button type="button" id="rs">Reiniciar prueba</button></p>`;
+ $('main').innerHTML=h;nav();
+}
+const go=k=>{S.at=k;save();show();scrollTo(0,0)};
+let armed=false;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)return go(b.dataset.go);
+ if(b.dataset.step)return go(flat[flat.indexOf(S.at)+Number(b.dataset.step)]);
+ if(b.id==='done'){S.done[S.at]=!S.done[S.at];save();show();return}
+ if(b.id==='rs'){if(!armed){armed=true;b.textContent='Confirmar: borrar avance';return}armed=false;S={done:{},ans:{},at:'0-0'};go('0-0');return}
+ const txt=b.id==='cb'?built():b.dataset.copy;
+ if(txt!==undefined){const o=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado'}catch(x){b.textContent='Selecciona el texto y cópialo'}setTimeout(()=>b.textContent=o,2000)}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.ans[k]=e.target.value;save();if(k.startsWith('b-'))$('out').textContent=built()||'Tu instrucción aparecerá aquí.'});
+if(!flat.includes(S.at))S.at='0-0';
+show();
+</script>
+</body>
+</html>
