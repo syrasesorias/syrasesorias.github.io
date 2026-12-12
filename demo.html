@@ -146,9 +146,9 @@ lock(true);
 const f=document.getElementById('gf'),s2=document.getElementById('s2');
 if(me)for(const [k,v] of Object.entries(me))if(f.elements[k])f.elements[k].value=v;
 document.getElementById('skip').onclick=()=>lock(false);
-document.getElementById('gf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d._honey)return;delete d._honey;const nuevo=JSON.stringify(d)!==JSON.stringify(me);me=d;
+document.getElementById('gf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d._honey)return;delete d._honey;me=d;
  try{localStorage.setItem('alumno',JSON.stringify(d))}catch(x){}
- if(nuevo)fetch('https://formsubmit.co/ajax/syrv.asesorias@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo interesado: prueba del curso de IA',_template:'table'})}).catch(()=>{});
+ fetch('https://formsubmit.co/ajax/syrv.asesorias@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo interesado: prueba del curso de IA',_template:'table'})}).catch(()=>{});
  f.hidden=true;s2.hidden=false;g.scrollTop=0};
 })();
 </script>
