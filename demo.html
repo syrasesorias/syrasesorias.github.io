@@ -129,7 +129,7 @@ show();
 <label for="ge">Correo</label><input id="ge" name="Correo" type="email" autocomplete="email" required>
 <label for="gw">WhatsApp (con código de país)</label><input id="gw" name="WhatsApp" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" pattern="[+0-9 ()-]{8,}" required>
 <label for="gp">País</label><input id="gp" name="Pais" autocomplete="country-name" value="Chile" required>
-<label for="gm">¿Qué te motiva a aprender IA? (opcional)</label><textarea id="gm" name="Motivacion" maxlength="500" placeholder="Cuéntanos en pocas palabras"></textarea>
+<label for="gm">¿Qué te motiva a aprender IA?</label><textarea id="gm" name="Motivacion" maxlength="500" required minlength="5" placeholder="Cuéntanos en pocas palabras"></textarea>
 <label class="ck2"><input type="checkbox" required> Autorizo a Asesorías S&amp;R a guardar estos datos y contactarme por este curso.</label>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <button class="pri">Continuar</button><p class="note">El formulario se envía mediante el servicio FormSubmit. <a href="cursos.html">Volver al sitio</a></p></form><div id="s2" hidden><h2>Listo. Compra el curso completo</h2><p>6 módulos y 26 lecciones · <b>$25.000</b> IVA incluido</p>
@@ -147,7 +147,7 @@ lock(true);
 const f=document.getElementById('gf'),s2=document.getElementById('s2');
 if(me)for(const [k,v] of Object.entries(me))if(f.elements[k])f.elements[k].value=v;
 document.getElementById('skip').onclick=()=>lock(false);
-document.getElementById('gf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d._honey)return;delete d._honey;me=d;
+document.getElementById('gf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d._honey)return;delete d._honey;const m=e.target.elements.Motivacion;if(m.value.trim().length<5){m.setCustomValidity('Cuéntanos qué te motiva');m.reportValidity();m.oninput=()=>m.setCustomValidity('');return}me=d;
  try{localStorage.setItem('alumno',JSON.stringify(d))}catch(x){}
  fetch('https://formsubmit.co/ajax/syrv.asesorias@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'Nuevo interesado: prueba del curso de IA',_template:'table'})}).catch(()=>{});
  f.hidden=true;s2.hidden=false;g.scrollTop=0};
