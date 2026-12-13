@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeros pasos con IA | Asesorías S&R</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Simulación navegable de un curso online de seis módulos y veintiséis lecciones sobre IA generativa, asistentes, agentes, skills e integraciones. El alumno recorre cada lección con su lámina, puntos clave, prompts para copiar y ficha del módulo, marca lecciones completadas y ve su barra de avance hasta el proyecto final. Estilo azul noche con dorado, parecido a un área de miembros de una plataforma de cursos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF7F0,#0C1822);--panel:light-dark(#fff,#12222f);--side:#0C1822;--ink:light-dark(#14212c,#EDE8DC);--mute:light-dark(#5b6873,#9fb0bd);
+--blue:#1A3A52;--gold:#D4AF37;--goldd:light-dark(#8a6d1c,#E2C35A);--line:light-dark(#e4ddcc,#213547);--ok:light-dark(#2f6b45,#7fc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* barra superior */
+header{position:sticky;top:0;z-index:20;background:var(--side);color:#EDE8DC;display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid #1f3446}
+header .brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:0;min-height:44px}
+header .brand img{width:34px;height:34px}
+header .brand b{font:600 20px/1 "Cormorant Garamond",serif}
+header .prog{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:#c9d3db}
+.bar{width:180px;height:8px;border-radius:9px;background:#22384b;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#A8862A,#F1D883);transition:width .4s}
+#menu{display:none;background:none;border:1px solid #2e475c;color:#EDE8DC;border-radius:8px;min-height:44px;padding:0 12px}
+
+/* estructura */
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 61px)}
+nav{background:var(--side);color:#dfe6ec;padding:18px 0 40px;border-right:1px solid #1f3446;position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto}
+nav .mod{border-bottom:1px solid #1b2f40}
+nav .mh{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:#EDE8DC;padding:14px 18px}
+nav .mh span{font:600 18px/1.15 "Cormorant Garamond",serif;flex:1}
+nav .mh small{display:block;font:13px/1.3 "Source Sans 3",sans-serif;color:#8fa3b3;margin-top:3px}
+nav .num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700}
+nav .num.done{background:var(--gold);color:#0C1822}
+nav ol{list-style:none;margin:0;padding:0 0 10px}
+nav li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c3ced7;padding:8px 18px 8px 56px;font-size:14.5px;min-height:40px}
+nav li button:hover{background:#13283a}
+nav li button.on{background:#1A3A52;color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+nav li .ck{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #5d7487}
+nav li .ck.y{background:var(--gold);border-color:var(--gold)}
+nav li em{font-style:normal;white-space:nowrap;color:#7f95a6;font-size:12.5px;margin-left:auto}
+nav .extra{padding:14px 18px}
+nav .extra button{width:100%;min-height:44px;border-radius:8px;border:1px solid #2e475c;background:none;color:#EDE8DC}
+
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1120px;width:100%}
+
+/* inicio */
+.hero{position:relative;border-radius:14px;overflow:hidden;background:#0C1822}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.lead h1{font-size:clamp(32px,4.4vw,48px)}
+.lead p{color:var(--mute);max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--goldd)}
+.facts span{font-size:13.5px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:9px;border:0;background:var(--gold);color:#0C1822;font-weight:700}
+.btn.sec{background:none;border:1px solid var(--line);color:var(--ink)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:34px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.mc:hover{border-color:var(--gold)}
+.mc small{color:var(--goldd);font-weight:700}
+.mc h3{font-size:22px}
+.mc p{margin:0;color:var(--mute);font-size:14.5px}
+.mc .bar{width:100%;background:var(--line);margin-top:auto}
+.mc .st{font-size:13px;color:var(--mute)}
+
+/* lección */
+.crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumb b{color:var(--goldd)}
+.ltitle{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin-bottom:18px}
+.player{position:relative;border-radius:12px;overflow:hidden;background:#0C1822;border:1px solid #1f3446}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.slides img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pctl{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0a141c;color:#c9d3db;font-size:14px}
+.pctl button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid #2e475c;background:none;color:#EDE8DC}
+.pctl .vid{margin-left:auto;color:#8fa3b3;font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card h2{font-size:24px;margin-bottom:10px}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{padding:10px 0;border-top:1px solid var(--line)}
+.pts li:first-child{border-top:0;padding-top:0}
+.pts b{color:var(--goldd)}
+.quote{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:light-dark(#f6f1e4,#0f1d29);font-style:italic}
+.prompt{position:relative;margin-top:4px;padding:14px 16px 14px;border-radius:10px;background:#0C1822;color:#EDE8DC;font-size:15px}
+.prompt button{margin-top:10px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold);font-weight:600}
+.demo{margin-top:16px;padding:12px 14px;border-radius:10px;border:1px dashed var(--line);font-size:15px;color:var(--mute)}
+.demo b{color:var(--ink)}
+.prac{background:var(--blue);color:#EDE8DC;border:0}
+.prac h2{color:#F1D883}
+.side h3{font-size:20px;margin-bottom:8px}
+.ficha{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-top:10px}
+.ficha img{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top}
+.small{font-size:13.5px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.done-tag{color:var(--ok);font-weight:700}
+
+/* modal ficha */
+dialog{border:0;border-radius:12px;padding:0;max-width:min(760px,94vw);max-height:92vh;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,15,.7)}
+dialog .dh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+dialog .dh button{margin-left:auto;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink)}
+
+/* cierre */
+.end{background:#0C1822;color:#EDE8DC;border-radius:14px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.end h1{font-size:clamp(34px,5vw,52px);color:#F1D883}
+.end img{width:100%;max-width:280px;justify-self:center}
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px}
+.path div{border-top:3px solid var(--gold);padding-top:8px;font-size:13.5px;color:#c9d3db}
+.path b{display:block;color:#fff;font-size:15px}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+
+@media(max-width:900px){
+ #menu{display:inline-block}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav{position:fixed;left:0;top:61px;width:min(340px,90vw);z-index:15;transform:translateX(-102%);transition:transform .25s}
+ nav.open{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.4)}
+ .cols,.lead,.end{grid-template-columns:minmax(0,1fr)}
+ .bar{width:90px}
+ .path{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .crit{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){header .brand b{display:none}.facts b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ejm{display:block;margin-top:4px;font-size:14.5px;color:var(--mute)}
+.ex{margin-top:20px}.ex h2{font-size:24px;margin:14px 0 8px}.ex h2:first-child{margin-top:0}h2.sub{font-size:24px;margin:24px 0 0}
+.pr{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 22px;margin-top:16px}.pr blockquote{margin:0 0 10px;font-style:italic}
+label{display:block;font-weight:700;margin:12px 0 4px}
+textarea,input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}textarea{min-height:92px;resize:vertical}textarea.short{min-height:56px}textarea[data-k^="e"]{min-height:170px}
+.ex button:not(.btn),.pr button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);padding:0 16px;font-weight:600}
+.ex button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.ai{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}.ai[hidden]{display:none}
+.note,.hint{font-size:14px;color:var(--mute)}.hint{margin:0 0 6px}.step{margin-top:14px}
+.case{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:12px 0 0}.case legend{font-weight:700;padding:0}.case .acts{margin-top:8px}.fb{margin:8px 0 0}.good{color:var(--ok)}.bad{color:light-dark(#a2342a,#ff9d92)}
+#prop:not(:empty){border-top:2px solid var(--gold);margin-top:16px;padding-top:12px}#prop{white-space:normal}#prop p{white-space:pre-wrap;margin:0 0 10px}#prop .pt{font-weight:700;color:var(--goldd)}#prop ul{margin:0;padding-left:20px}
+.tn{font-weight:700;margin:0 0 6px}.tn small{display:block;font-weight:400;color:var(--mute)}.tp{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+nav .part{padding:16px 18px 8px;border-top:1px solid #1b2f40;display:flex;flex-direction:column;gap:3px}
+nav .part b{font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+nav .part span{font:600 21px/1.1 'Cormorant Garamond',serif;color:#EDE8DC}
+nav .sp{padding:6px 14px}
+nav .sp button{width:100%;min-height:44px;text-align:left;border-radius:8px;border:1px solid var(--gold);background:none;color:#F1D883;padding:0 14px;font-weight:600}
+nav .sp button:hover{background:#13283a}
+nav .sp button.on{background:var(--gold);color:#0C1822}
+.rs{margin-top:20px}.rs h2{font-size:28px}.rs h3{font-size:22px;margin:20px 0 6px;color:var(--goldd)}.rs .pts li{padding:8px 0}
+.lk{background:none;border:0;padding:0;color:var(--ink);text-align:left;font-weight:700}.lk:hover{color:var(--goldd)}
+.tdl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}.okm{color:var(--ok);font-weight:700}
+</style>
+<style>html.bloq body>*:not(#gate){display:none!important}
+#gate{display:none;position:fixed;inset:0;z-index:99999;background:#1A3A52;color:#fff;align-items:center;justify-content:center;padding:24px;font-family:"Source Sans 3",system-ui,sans-serif}
+html.bloq #gate{display:flex}
+#gate .g{max-width:440px;width:100%;text-align:center}
+#gate img{width:84px;height:auto;margin:0 auto 18px;display:block}
+#gate h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 10px}
+#gate p{margin:0 0 18px;color:#dbe4ec;font-size:17px;line-height:1.5}
+#gate input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;letter-spacing:.08em;text-align:center;text-transform:uppercase;padding:14px;border:1px solid #D4AF37;border-radius:2px;background:#fff;color:#1A3A52}
+#gate button{margin-top:12px;width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:2px;background:#D4AF37;color:#1A3A52;cursor:pointer}
+#gate .e{display:none;margin-top:12px;color:#FFC9BF;font-weight:600}
+#gate a{color:#fff;text-decoration:underline}</style>
+<script>document.documentElement.classList.add("bloq")</script>
+</head>
+<body>
+<div id="gate"><div class="g"><img src="logo-s.png" alt="Asesorías S&R"><h1>Primeros pasos con IA</h1><p>Escribe la clave que recibiste por correo para entrar al curso.</p>
+<input id="gk" placeholder="SR-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="gb" type="button">Entrar al curso</button><div class="e" id="ge"></div>
+<p style="margin-top:20px;font-size:15px">¿No tienes clave? <a href="../acceso.html">Regístrate aquí</a></p></div></div>
+<script>(function(){var APPS="https://script.google.com/macros/s/AKfycbxoY0YJAfyp45_y-Z0Xr2zrnm26QPMqXyyC_JiaBLAMxmTNf8Ul7SOM7ctkizoew4Tc/exec",gate=document.getElementById("gate"),ge=document.getElementById("ge");
+function abre(){document.documentElement.classList.remove("bloq")}
+function fallo(m){ge.textContent=m;ge.style.display="block"}
+function chequea(c,silencio){var n="cg"+Date.now(),s=document.createElement("script"),fin=false;
+window[n]=function(r){fin=true;s.remove();if(r&&r.valida){try{localStorage.setItem("ppia-clave",c)}catch(e){}abre()}else{try{localStorage.removeItem("ppia-clave")}catch(e){}if(!silencio)fallo("Clave no válida. Revisa que esté escrita igual que en el correo.")}};
+s.src=APPS+"?clave="+encodeURIComponent(c)+"&callback="+n;s.onerror=function(){if(!silencio)fallo("No pudimos verificar tu clave ahora. Inténtalo de nuevo en unos minutos.")};document.body.appendChild(s);
+setTimeout(function(){if(!fin&&!silencio)fallo("No pudimos verificar tu clave ahora. Inténtalo de nuevo en unos minutos.")},12000)}
+document.getElementById("gb").addEventListener("click",function(){var c=document.getElementById("gk").value.trim().toUpperCase();ge.style.display="none";if(!c){fallo("Escribe tu clave.");return}chequea(c,false)});
+document.getElementById("gk").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("gb").click()});
+var g="";try{g=localStorage.getItem("ppia-clave")||""}catch(e){}if(g)chequea(g,true)})();</script>
+<header>
+ <button id="menu" aria-label="Abrir temario">Temario</button>
+ <button class="brand" id="home" aria-label="Inicio del curso"><img src="logo-s.png" alt=""><b>Primeros pasos con IA</b></button>
+ <div class="prog"><span id="ptxt">0 de 26 lecciones</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+</header>
+<div class="wrap">
+ <nav id="nav" aria-label="Temario"></nav>
+ <main id="main"><p>Cargando el curso…</p></main>
+</div>
+<dialog id="dlg"><div class="dh"><b id="dt">Ficha del módulo</b><button id="dclose">Cerrar</button></div><img id="dimg" alt="Ficha PDF del módulo"></dialog>
+
+<script>
+{
+const M=[
+{t:'Fundamentos de IA generativa',s:'Qué es la IA generativa, cómo pedirle cosas y cuándo no confiar en ella.',L:[
+ {t:'Por qué importa: productividad en Chile',d:6,sl:[1,2],p:[
+  ['CNEP','Sus informes muestran un estancamiento prolongado de la productividad en Chile y recomiendan acelerar la adopción tecnológica, sobre todo en pymes y regiones.'],
+  ['OCDE','Chile está bajo el promedio de productividad por hora trabajada; la OCDE ve la IA como una palanca para cerrar esa brecha.'],
+  ['Para ti','Quien domina estas herramientas entrega más valor por hora. Piensa en un informe que antes te tomaba una tarde.']],
+  q:'No se trata de reemplazar tu criterio, sino de liberar tiempo para usarlo.'},
+ {t:'Conceptos clave',d:8,sl:[3],p:[
+  ['Modelo y token','El modelo predice la respuesta más probable: redacta y razona, pero no “sabe”. Un token es cerca de 3/4 de palabra y define costo y límites de largo.'],
+  ['Ventana de contexto','Es lo que el modelo considera a la vez. Si el documento es muy largo pierde información: divídelo o pide resúmenes por partes.'],
+  ['Prompt','La calidad de la respuesta depende de la claridad del pedido.'],
+  ['Alucinación y fecha de corte','Respuestas convincentes pero falsas: verifica cifras y citas. Para información actual, usa búsqueda web o fuentes propias.']],
+  demo:'Se pregunta a un asistente por un dato reciente sin búsqueda web y se ve cómo puede equivocarse o advertir su fecha de corte.'},
+ {t:'Cómo escribir una buena instrucción',d:9,sl:[4],p:[
+  ['Las 5 partes','Rol (¿desde dónde responde?), contexto (¿para quién es?), tarea (¿qué verbo?), formato (¿qué forma?) y material (¿con qué insumo?).'],
+  ['Resultado esperado','Carta de máximo 200 palabras lista para revisar.'],
+  ['Clave','Cambia cliente, destinatario y fecha por los tuyos.']],
+  pr:'Actúa como asesor de relacionamiento comunitario. Mi cliente es una empresa minera en Huasco que debe informar a una junta de vecinos sobre un nuevo proyecto. Redacta una carta de invitación a reunión informativa, en tono cercano y formal, de máximo 200 palabras.',
+  demo:'Se pega el ejemplo en Claude y se ajusta con una segunda instrucción: “más breve”, “agrega fecha y lugar”.',fi:1},
+ {t:'Límites y uso responsable',d:5,sl:[5],p:[
+  ['Verificar','Cifras, normativa y nombres se revisan siempre antes de enviar.'],
+  ['Datos','No subas datos personales o confidenciales a cuentas no corporativas. Revisa la configuración de privacidad de tu cuenta.'],
+  ['Responsabilidad','El resultado es responsabilidad del profesional, no de la herramienta.']],
+  q:'La IA acelera, pero tú firmas.'},
+ {t:'Práctica',d:6,sl:[5],pra:'Redacta un correo a un cliente dos veces: primero con una instrucción vaga (“escribe un correo a mi cliente”) y luego con una de 5 partes. Compara tono, precisión y largo.',
+  p:[['Antes de seguir','Haz el ejercicio con un correo real tuyo antes de pasar al Módulo 2.']]}]},
+{t:'Asistentes y herramientas',s:'Cada asistente tiene una fortaleza: elegir según la tarea ahorra tiempo y mejora el resultado.',L:[
+ {t:'Cuándo usar cada asistente',d:8,sl:[1,2],p:[
+  ['Uso general','Claude para documentos largos, redacción y análisis; ChatGPT para ideas, imágenes y borradores rápidos.'],
+  ['Integrados','Gemini si trabajas en Google Workspace (Gmail, Drive, Docs); Copilot si trabajas en Microsoft 365 (Teams, Outlook, Word, Excel).'],
+  ['Especializados','Perplexity para investigar con fuentes; NotebookLM para responder solo con tus documentos; Napkin AI para pasar texto a diagrama; Gamma para presentaciones.'],
+  ['Regla práctica','Elige la herramienta por la tarea, no por costumbre. Parte con uno general y suma uno integrado al correo que ya usas.']],fi:1},
+ {t:'Ejemplos por herramienta',d:10,sl:[3,4],p:[
+  ['ChatGPT','Imagen para el afiche de la Expo Industrial Huasco; el texto final se agrega en Canva o Gamma.'],
+  ['Gemini en Gmail','Resumen de los correos de la licitación; nombra el tema exacto.'],
+  ['Copilot en Teams','Acta con acuerdos y responsables; requiere reunión grabada o transcrita.'],
+  ['Perplexity','Proyectos en evaluación ambiental en Atacama con fuentes; abre y confirma cada enlace.'],
+  ['NotebookLM','Cinco informes de la CNEP como fuentes y su pódcast resumen; responde solo con tus documentos.'],
+  ['Napkin AI y Gamma','Proceso de relacionamiento en 5 etapas como diagrama; 8 láminas de servicios con datos reales.']],
+  pr:'Adjunto el informe del SEA (PDF). Resume en 1 página los impactos, compromisos y plazos, en una tabla.',
+  demo:'Se sube un PDF público y se ejecuta el prompt en Claude. Resultado: tabla impacto · compromiso · plazo; verifica plazos contra el original.'},
+ {t:'Práctica',d:6,sl:[5],pra:'Escribe una instrucción de 5 partes para una comunicación profesional y pégala igual en Claude, ChatGPT y Gemini. Compara los tres resultados en tono, precisión y formato.',
+  p:[['Para tu ficha','Anota cuál usarás para cada tipo de tarea.']],fi:1}]},
+{t:'Del chat al sistema: agentes',s:'Un agente no solo responde: planifica, usa herramientas y ejecuta tareas sobre tus archivos.',L:[
+ {t:'Chat vs. agente',d:6,sl:[1,2],p:[
+  ['La idea','Un agente planifica pasos, usa herramientas y ejecuta tareas sobre tus archivos hasta terminar.'],
+  ['Qué hace','Chat: responde una pregunta. Agente: ejecuta una tarea de varios pasos.'],
+  ['Acceso y resultado','Chat: lo que pegas, texto en pantalla. Agente: carpetas y conectores autorizados, archivos creados o modificados.'],
+  ['Tu rol','Pasa de preguntar y copiar a encargar, supervisar y aprobar.']],
+  q:'Tu rol cambia de redactor a supervisor.'},
+ {t:'Cowork',d:7,sl:[3],p:[
+  ['Qué es','El modo agente de Claude en la app de escritorio, que trabaja sobre carpetas de tu computador.'],
+  ['Cómo funciona','Das acceso a una carpeta, describes el resultado y Claude planifica, lee los archivos y entrega el producto final.'],
+  ['Control','Pide confirmación antes de acciones sensibles; tú decides qué carpetas ve.']],
+  demo:'Se abre la app de escritorio y se le da a Claude acceso a una carpeta de prueba con archivos ficticios.'},
+ {t:'Ejemplo: ordenar la cartera de clientes',d:10,sl:[4],p:[
+  ['Lo que hace el agente','Lista los archivos, extrae nombre, servicio, monto y estado de pago, crea el Excel y destaca en rojo los vencidos.'],
+  ['Resultado esperado','Planilla lista para cobranza.'],
+  ['Clave','Revisa 2 o 3 filas contra los documentos originales.']],
+  pr:'Revisa la carpeta Clientes 2026, crea un Excel con nombre, servicio, monto y estado de pago, y marca a los morosos.',
+  demo:'Se ejecuta el caso con una carpeta de ejemplo (contratos, facturas y correos ficticios): plan, ejecución y Excel final.'},
+ {t:'Buenas prácticas para encargar a un agente',d:6,sl:[5],p:[
+  ['Resultado','Define el resultado final, no los pasos: qué archivo, con qué columnas y dónde guardarlo.'],
+  ['Acceso','Acota el acceso a la carpeta necesaria.'],
+  ['Plan','En tareas grandes pide: “Antes de ejecutar, muéstrame tu plan.”'],
+  ['Revisión','Revisa el entregable como revisarías el trabajo de un asistente nuevo.']],fi:1},
+ {t:'Práctica',d:5,sl:[5],pra:'Elige una carpeta real con documentos desordenados y pide a Cowork una planilla resumen con 4 columnas útiles para tu trabajo.',
+  p:[['Consejo','Empieza con una carpeta sin datos sensibles y pide el plan antes de ejecutar. La primera vez, revisa fila por fila.']]}]},
+{t:'Skills: flujos reutilizables',s:'Escribe el método una vez y ejecútalo con una frase.',L:[
+ {t:'Qué contiene una skill',d:6,sl:[1,2],p:[
+  ['Nombre y descripción','Le dicen a Claude cuándo usarla.'],
+  ['Instrucciones (SKILL.md)','Pasos, criterios, formato de salida y tono.'],
+  ['Recursos opcionales','Plantillas, ejemplos, guiones o tablas de referencia.'],
+  ['Analogía','Es el manual de procedimiento que le darías a un asistente nuevo.']]},
+ {t:'Cuándo crear una skill',d:5,sl:[2],p:[
+  ['Tres señales','La tarea se repite (semanal, mensual o por cliente), tiene pasos y criterios estables, y el formato de salida es siempre el mismo.'],
+  ['Ejemplos','Reporte mensual a un cliente, acta de reunión, propuesta comercial.']],
+  q:'Si cumple las tres, es candidata.'},
+ {t:'Caso 1: informe de reputación empresarial',d:8,sl:[3],p:[
+  ['Qué hace','Informe de reputación de una empresa en la Provincia de Huasco y la Región de Atacama, con un termómetro de 1 a 10.'],
+  ['Fuentes y salida','Noticias, organizaciones sociales y redes sociales; informe estructurado con opción de presentación web.'],
+  ['Qué aprender','La skill fija el criterio (el termómetro): cada informe es comparable con el anterior.']],
+  pr:'Ejecuta informe-reputacion-empresarial para la empresa X.',
+  demo:'Se ejecuta la skill con una empresa pública y se muestra el informe.'},
+ {t:'Caso 2: informe resumen SII',d:7,sl:[3],p:[
+  ['Qué hace','Resumen de ingresos, gastos, IVA y PPM de una empresa desde Mi SII, en modo solo lectura.'],
+  ['Salida','Informe extenso en PDF, versión abreviada en láminas, o ambos.'],
+  ['Qué aprender','Una skill puede incluir reglas de seguridad y varios formatos de entrega.']],
+  pr:'Ejecuta informe-resumen-sii para la empresa X, versión láminas.'},
+ {t:'Cómo crear tu propia skill',d:9,sl:[4],p:[
+  ['Paso 1','Haz la tarea una vez con Claude, conversando, hasta lograr el resultado.'],
+  ['Paso 2','Pide que la convierta en skill (prompt abajo).'],
+  ['Paso 3','Revisa nombre, descripción y pasos; ajusta criterios y formato.'],
+  ['Pasos 4 y 5','Guárdala, pruébala con un caso nuevo y mejórala después de cada uso.']],
+  pr:'Convierte lo que hicimos en una skill reutilizable.',
+  demo:'Se convierte en skill un acta de reunión hecha en la misma conversación y se prueba con otra reunión.',fi:1},
+ {t:'Práctica',d:5,sl:[5],pra:'Identifica una tarea que repites cada mes (reporte a cliente, acta o propuesta) y conviértela en skill siguiendo los 5 pasos.',
+  p:[['Consejo','Empieza con una tarea corta; la primera versión no tiene que ser perfecta. Mejórala con cada uso.']]}]},
+{t:'Integraciones: Excel, PowerPoint, conectores y Chrome',s:'Claude dentro de las aplicaciones donde ya trabajas, sin copiar y pegar.',L:[
+ {t:'Tipos de integración',d:7,sl:[1,2],p:[
+  ['Complementos','Claude dentro de la app abierta, como Excel y PowerPoint.'],
+  ['Conectores (MCP)','Claude lee o actúa en servicios externos como Google Drive, Gmail, Canva, Gamma o Buffer.'],
+  ['Navegador','Claude en Chrome navega sitios web por ti.'],
+  ['MCP','Estándar abierto que conecta a Claude con apps y datos. Cada conector se activa en Configuración y se autoriza con tu cuenta.']],
+  demo:'Se muestra dónde se activan los conectores en Configuración.'},
+ {t:'Ejemplos por integración',d:10,sl:[3,4],p:[
+  ['PowerPoint','Informe a 6 láminas ejecutivas; abre primero la plantilla corporativa.'],
+  ['Google Drive','Resumen de cláusulas de pago de un contrato; nombra el cliente y pide la versión más reciente.'],
+  ['Gamma o Canva','Carrusel de LinkedIn con 5 hallazgos; usa tu kit de marca.'],
+  ['Buffer','3 publicaciones programadas; revisa el texto, porque programar es publicar.'],
+  ['Chrome','Ofertas de LinkedIn Jobs en Atacama a una tabla; Claude pide permiso en acciones sensibles.']],
+  pr:'Explica la fórmula de la columna F y crea un gráfico de ventas mensuales con su tendencia.',
+  demo:'Claude en Excel con una planilla de ventas ficticia: explicación paso a paso y gráfico en la misma planilla.',fi:1},
+ {t:'Flujo combinado',d:7,sl:[5],p:[
+  ['1 · Drive','Buscar el informe del cliente.'],['2 · Claude','Resumir los 5 hallazgos.'],
+  ['3 · Canva o Gamma','Crear el carrusel.'],['4 · Buffer','Programar la publicación.']],
+  q:'De un informe a una publicación en minutos, con tu revisión en cada paso.'},
+ {t:'Práctica',d:5,sl:[5],pra:'Activa un conector (Drive, Canva o Buffer) y ejecuta uno de los ejemplos con un caso real.',
+  p:[['Consejo','Empieza por Drive: es solo lectura en la mayoría de los usos y el riesgo es bajo.']]}]},
+{t:'Proyecto final: implementa una tarea real',s:'Aplica lo aprendido a una tarea real de tu trabajo.',L:[
+ {t:'Pasos',d:9,sl:[1,2,3],p:[
+  ['1 · Elige la tarea','Repetitiva, de más de 1 hora y con resultado claro.'],
+  ['2 · Elige la herramienta','Cowork si trabaja sobre carpetas; skill si se repite con el mismo formato; complemento o conector si ocurre en Excel, PowerPoint, Drive o redes.'],
+  ['3 · Ejecútala','Una vez con Claude, y anota qué funcionó y qué corregiste.'],
+  ['4 · Mide','Tiempo antes vs. tiempo con IA.'],
+  ['5 · Ajusta y repite','Hasta que el resultado sea usable sin correcciones mayores.']],fi:1},
+ {t:'Ideas de proyecto',d:7,sl:[4],p:[
+  ['Control de pagos','Cowork · Excel mensual con morosos marcados (Módulo 3).'],
+  ['Informe de reputación','Skill · informe con termómetro 1–10 (Módulo 4).'],
+  ['Resumen tributario','Skill · informe SII en PDF o láminas (Módulo 4).'],
+  ['Propuesta comercial','PowerPoint o Gamma · presentación de 8 láminas (Módulos 2 y 5).'],
+  ['Difusión de resultados','Canva + Buffer · carrusel programado en LinkedIn (Módulo 5).'],
+  ['Búsqueda de oportunidades','Claude en Chrome · tabla semanal de ofertas (Módulo 5).']],
+  q:'Elige uno o adapta el tuyo.'},
+ {t:'Criterios para saber que funcionó',d:5,sl:[5],p:[
+  ['Usable','El resultado se puede usar con un cliente real.'],
+  ['Más rápido','La tarea toma menos tiempo que antes.'],
+  ['Repetible','Puedes repetirla sin explicar todo desde cero.']],
+  q:'Gracias por hacer este curso. La IA propone, tú validas.'}]}
+];
+const W=[];
+const mod=(t,sheet)=>W.push({t,sheet,l:[]});
+const L=(t,min,lead,o={})=>W[W.length-1].l.push({t,min,lead,...o});
+mod('Fundamentos de IA generativa','Rol · Contexto · Tarea · Formato · Material');
+L('Por qué importa la productividad',6,'No se trata de reemplazar tu criterio, sino de liberar tiempo para usarlo. Tomemos como ejemplo lo que pasa en Chile.',{head:'El caso de Chile',c:[['CNEP','Advierte un estancamiento prolongado de la productividad y recomienda acelerar la adopción tecnológica, sobre todo en pymes y regiones.'],['OCDE','Chile está bajo el promedio de productividad por hora trabajada; la IA es una palanca para cerrar la brecha.'],['Para ti','Quien domina estas herramientas entrega más valor por hora. Piensa en un informe que antes te tomaba una tarde.']],task:'¿Se parece a lo que pasa en tu país? ¿Qué tarea de tu trabajo te toma más tiempo del que debería?'});
+L('Conceptos clave',8,'No necesitas ser técnico, pero sí entender seis palabras.',{c:[['Modelo (LLM)','Predice la respuesta más probable. Redacta y razona, pero no “sabe”.','ChatGPT o Gemini usan un modelo: le pides un saludo para un cliente y arma las palabras más probables.'],['Token','Cerca de 3/4 de palabra. Define costo y límites de largo.','la palabra «emprendimiento» se divide en varios trozos; un informe largo gasta muchos más que un correo corto.'],['Ventana de contexto','Lo que el modelo considera a la vez. Si se excede, pierde información.','en un chat muy largo puede olvidar una condición que le diste al comienzo.'],['Prompt','La instrucción que le das. Pedido claro, mejor respuesta.','«Redacta un correo cordial para recordar a un cliente de Vallenar su factura pendiente».'],['Alucinación','Respuesta convincente pero falsa. Verifica cifras y citas.','pides una norma y te entrega un número de ley que no existe.'],['Fecha de corte','Último dato de entrenamiento. Para lo actual, usa búsqueda web.','preguntas la UF de hoy y, sin búsqueda web, puede darte un valor antiguo.']],ask:true,task:'Escribe una pregunta sobre un dato reciente y compara cómo responde cada asistente.'});
+L('Cómo escribir una buena instrucción',9,'Esta es la lección más importante del curso: cómo pedir.',{ph:'Un ejemplo de emprendimiento: una pastelería en Vallenar',c:[
+['1. Rol','Es el papel que le das a la IA. Define desde qué experiencia responde, qué vocabulario usa y en qué se fija. Sin rol, responde de forma genérica.','«Actúa como asesora de marketing para pequeños negocios de comida».'],
+['2. Contexto','Es la situación: quién eres, a quién le hablas, dónde estás y qué quieres lograr. La IA no conoce tu negocio; lo que no le cuentas, lo supone.','«Tengo una pastelería en casa en Vallenar. Mis clientas son vecinas que encargan tortas para cumpleaños y quiero más pedidos para diciembre».'],
+['3. Tarea','Es lo que debe hacer, con un verbo claro: redacta, resume, compara, calcula o propone. Si necesitas varias cosas, pídelas en orden.','«Redacta 3 mensajes de WhatsApp para ofrecer mis tortas navideñas».'],
+['4. Formato','Es cómo quieres recibirlo: largo, tono y forma (lista, tabla, correo o mensaje). Te ahorra correcciones después.','«Cada mensaje de máximo 50 palabras, tono cercano, con un emoji y una invitación a encargar».'],
+['5. Material','Son los datos reales con los que debe trabajar: precios, fechas, productos o un texto tuyo. Así evitas que invente. No pegues datos personales ni confidenciales.','«Torta de 15 personas a $18.000, pan de pascua a $6.000, pedidos hasta el 20 de diciembre».']],p:['Actúa como asesora de marketing para pequeños negocios de comida. Tengo una pastelería en casa en Vallenar; mis clientas son vecinas que encargan tortas y quiero más pedidos para diciembre. Redacta 3 mensajes de WhatsApp para ofrecer mis productos navideños, de máximo 50 palabras cada uno, en tono cercano y con una invitación a encargar. Usa solo estos datos: torta de 15 personas a $18.000, pan de pascua a $6.000, pedidos hasta el 20 de diciembre.'],builder:true});
+L('Límites y uso responsable',5,'La IA acelera, pero tú firmas.',{c:[['Verifica','Cifras, normativa y nombres se revisan siempre antes de enviar.'],['Cuida los datos','No subas datos personales o confidenciales a cuentas no corporativas.'],['Responde tú','El resultado es responsabilidad del profesional, no de la herramienta.']],quiz:[
+['Una planilla con RUT y teléfonos de tus clientes',1,'Son datos personales. No los subas; si necesitas ayuda con la planilla, usa datos inventados.'],
+['La lista de precios que ya publicas en Instagram',0,'Es información que tú ya hiciste pública.'],
+['Tu clave del SII',1,'Una clave no se comparte nunca, tampoco en cuentas corporativas.'],
+['Un correo de reclamo con el nombre y teléfono del cliente',2,'Puedes pedir ayuda para responderlo si antes borras el nombre y los datos de contacto.']]});
+L('Práctica',6,'Comprueba la diferencia que hace una buena instrucción. Todo el ejercicio se hace aquí.',{ej:[
+['Paso 1: la instrucción corta','Consúltala tal como está y mira qué tan genérica es la respuesta.','Escribe un correo a mi cliente.'],
+['Paso 2: la instrucción completa','Tiene las 5 partes. Cambia los datos por los de tu negocio o trabajo, sin información personal real.','Actúa como encargada de atención al cliente de una pastelería casera. Mi clienta se llama Carolina (nombre inventado) y encargó una torta para el sábado. Redacta un correo que confirme la entrega y el saldo pendiente, en tono cercano y formal, de máximo 100 palabras. Usa este material: torta de 15 personas, precio $18.000, abono $8.000, entrega el sábado a las 16:00 en Vallenar.']]});
+
+mod('Asistentes y herramientas','Anota qué asistente usarás para cada tipo de tarea.');
+L('Cuándo usar cada asistente',8,'Cada asistente tiene una fortaleza: elegir según la tarea ahorra tiempo y mejora el resultado.',{c:[
+['Uso general','Claude para documentos largos, redacción y análisis; ChatGPT para ideas, imágenes y borradores rápidos.'],
+['Integrados','Gemini si trabajas en Google Workspace (Gmail, Drive, Docs); Copilot si trabajas en Microsoft 365 (Teams, Outlook, Word, Excel).'],
+['Especializados','Perplexity para investigar con fuentes; NotebookLM para responder solo con tus documentos; Napkin AI para pasar texto a diagrama; Gamma para presentaciones.'],
+['Regla práctica','Elige la herramienta por la tarea, no por costumbre. Parte con uno general y suma uno integrado al correo que ya usas.']]});
+L('Ejemplos por herramienta',10,'Escribe lo que necesitas y mira cómo conviene pedírselo a cada IA.',{tools:true});
+L('Práctica',6,'Elige la herramienta, consulta y compara. Todo se hace aquí.',{tqt:'Paso 1: ¿qué herramienta usarías?',tq:[
+['Resumir un informe de 40 páginas en una tabla',['Claude','Gamma','Napkin AI'],0,'Claude destaca en documentos largos y análisis.'],
+['Saber qué proyectos nuevos hay hoy en tu región, con fuentes',['NotebookLM','Perplexity','Napkin AI'],1,'Perplexity busca en la web y muestra sus fuentes. Ábrelas para confirmar.'],
+['Armar láminas para ofrecer tus servicios',['Perplexity','Gemini','Gamma'],2,'Gamma está pensada para presentaciones.'],
+['Responder solo con lo que dicen tus propios documentos',['NotebookLM','ChatGPT','Gamma'],0,'NotebookLM responde a partir de las fuentes que tú subes.']],
+ej:[['Paso 2: consulta la misma instrucción','Tiene las 5 partes. Cambia los datos por los de tu trabajo, sin información personal real.','Actúa como encargada de ventas de un emprendimiento de Vallenar. Participaremos en una feria local el sábado. Redacta una invitación para nuestros clientes, en tono cercano, de máximo 80 palabras. Usa este material: sábado 10:00 a 18:00, plaza de Vallenar, productos caseros, 10% de descuento.']],cal:['Tono','Precisión','Formato']});
+
+mod('Del chat al sistema: agentes','');
+L('Chat vs. agente',6,'Un agente no solo responde: planifica, usa herramientas y ejecuta tareas sobre tus archivos.',{c:[
+['La idea','Un agente planifica pasos, usa herramientas y ejecuta tareas hasta terminar.','le pides ordenar 40 boletas y entrega la planilla, no solo instrucciones.'],
+['Qué hace','El chat responde una pregunta; el agente ejecuta una tarea de varios pasos.','chat: «¿cómo ordeno mis ventas?». Agente: «ordénalas y crea el Excel».'],
+['Acceso y resultado','El chat usa lo que pegas y responde en pantalla; el agente usa carpetas y conectores que autorizas, y crea o modifica archivos.','autorizas solo la carpeta «Ventas diciembre».'],
+['Tu rol','Pasas de preguntar y copiar a encargar, supervisar y aprobar.','revisas la planilla antes de enviarla a tu contador.']],
+tqt:'¿Chat o agente?',tq:[
+['Pedir ideas de nombres para tu pastelería',['Chat','Agente'],0,'Es una sola respuesta.'],
+['Leer 30 facturas de una carpeta y armar una planilla',['Chat','Agente'],1,'Son varios pasos sobre archivos.'],
+['Preguntar qué significa PPM',['Chat','Agente'],0,'Basta con una respuesta.'],
+['Revisar contratos de una carpeta y marcar los que vencen',['Chat','Agente'],1,'Debe leer archivos y entregar un resultado.']]});
+L('El agente en Claude',7,'Lo que antes era Cowork hoy es parte de Claude: le encargas una tarea y trabaja hasta entregarla.',{c:[
+['Qué es','Claude trabajando como agente: recibe un encargo y entrega un producto terminado.','un informe o una planilla lista para revisar.'],
+['Cómo funciona','Das acceso a una carpeta desde la app de escritorio, describes el resultado, y Claude planifica, lee los archivos y lo entrega.','«Con esta carpeta, arma un resumen de gastos por mes».'],
+['Control','Tú decides qué carpetas ve y revisas las acciones sensibles antes de aprobarlas.','no le das acceso a la carpeta con tus claves.']],
+ej:[['Practiquemos: pide el plan antes','Cambia los datos por los de tu trabajo, sin información personal real.','Quiero ordenar una carpeta con boletas y facturas de mi emprendimiento. Antes de ejecutar, muéstrame tu plan paso a paso y dime qué necesitas de mí.']]});
+L('Ejemplo: ordenar la cartera de clientes',10,'De documentos sueltos a una planilla lista para cobrar.',{c:[
+['Lo que hace el agente','Lista los archivos, extrae nombre, servicio, monto y estado de pago, crea el Excel y destaca los vencidos.','«Carolina (inventada) · torta · $18.000 · pendiente».'],
+['Resultado esperado','Una planilla lista para cobranza.','las filas vencidas aparecen en rojo.'],
+['Clave','Revisa 2 o 3 filas contra los documentos originales.','compara el monto de la planilla con la boleta.']],
+ej:[['Practiquemos: el encargo','Consúltalo y mira qué columnas y pasos propone cada IA.','Tengo una carpeta llamada Clientes 2026. Explica cómo crearías un Excel con nombre, servicio, monto y estado de pago, marcando a los morosos. Muestra un ejemplo con 3 clientes inventados.']]});
+L('Buenas prácticas para encargar a un agente',6,'Un buen encargo dice qué quieres, dónde está y cómo se revisa.',{c:[
+['Resultado','Define el resultado final, no los pasos.','«Un Excel con 4 columnas, guardado en la misma carpeta».'],
+['Acceso','Limita el acceso a la carpeta necesaria.','solo «Facturas 2026», no todo tu computador.'],
+['Plan','En tareas grandes pide ver el plan primero.','«Antes de ejecutar, muéstrame tu plan».'],
+['Revisión','Revisa el entregable como el de un asistente nuevo.','revisas totales y 3 filas al azar.']],
+form:{title:'Arma tu encargo',f:[['res','Resultado que quieres','Una planilla con nombre, monto y estado de pago'],['car','Carpeta o archivos','La carpeta Ventas diciembre'],['col','Columnas o partes','Fecha, cliente, monto, pagado o pendiente'],['rev','Cómo lo revisarás','Sumar el total y comparar 3 filas']],
+t:[['res','Necesito este resultado: '],['car','Trabaja solo con: '],['col','Debe incluir: '],['rev','Para revisarlo haré esto: ']],end:'Antes de ejecutar, muéstrame tu plan. Si falta un dato, pregúntame.'}});
+L('Práctica',5,'Elige, encarga y revisa. Todo se hace aquí.',{tqt:'Paso 1: ¿qué encargo está mejor hecho?',tq:[
+['Para ordenar tus boletas',['«Ordena mis cosas»','«Crea un Excel con fecha, proveedor y monto de las boletas de esta carpeta»'],1,'Dice el resultado, las columnas y dónde trabajar.'],
+['Antes de una tarea grande',['«Muéstrame tu plan antes de ejecutar»','«Hazlo rápido»'],0,'Ver el plan permite corregir antes.']],
+ej:[['Paso 2: tu encargo','Reemplaza con una tarea tuya. Usa datos sin información sensible.','Con una carpeta de documentos desordenados, propone una planilla resumen con 4 columnas útiles para un pequeño negocio. Antes de armarla, muestra tu plan.']],cal:['Plan','Claridad','Utilidad']});
+
+mod('Skills: flujos reutilizables','');
+L('Qué contiene una skill',6,'Escribes el método una vez y lo ejecutas con una frase.',{c:[
+['Nombre y descripción','Le dicen a Claude cuándo usarla.','«propuesta-comercial: arma propuestas para clientes».'],
+['Instrucciones (SKILL.md)','Pasos, criterios, formato de salida y tono.','1. pedir datos; 2. calcular; 3. entregar en una página.'],
+['Recursos opcionales','Plantillas, ejemplos o tablas de referencia.','tu lista de precios y tu logo.'],
+['Analogía','Es el manual de procedimiento que darías a un asistente nuevo.','«así se responde un reclamo en este negocio».']],
+tqt:'¿Qué parte es?',tq:[
+['«Úsala cuando pidan el reporte mensual»',['Descripción','Recurso'],0,'Indica cuándo usarla.'],
+['Tu plantilla de cotización',['Instrucciones','Recurso'],1,'Es material de apoyo.']]});
+L('Cuándo crear una skill',5,'Si cumple las tres señales, es candidata.',{c:[
+['Se repite','Cada semana, mes o cliente.','el reporte de ventas de fin de mes.'],
+['Método estable','Los pasos y criterios no cambian mucho.','siempre comparas con el mes anterior.'],
+['Mismo formato','El resultado se entrega siempre igual.','una página con tabla y 3 conclusiones.']],
+tqt:'¿Conviene crear una skill?',tq:[
+['El acta de la reunión semanal',['Sí','No'],0,'Se repite y tiene formato fijo.'],
+['El discurso para un aniversario único',['Sí','No'],1,'Ocurre una sola vez.'],
+['La propuesta que haces para cada cliente',['Sí','No'],0,'Se repite con el mismo formato.']]});
+L('Caso 1: informe de reputación empresarial',8,'La skill fija el criterio, así cada informe se puede comparar con el anterior.',{c:[
+['Qué hace','Informe de reputación de una empresa en la Provincia de Huasco y la Región de Atacama, con un termómetro de 1 a 10.','un 7 este mes frente a un 5 el anterior muestra mejora.'],
+['Fuentes y salida','Noticias, organizaciones sociales y redes sociales; informe estructurado con opción de presentación web.','tres noticias y comentarios vecinales, cada uno con su fuente.'],
+['Qué aprender','Fijar el criterio permite comparar.','defines qué significa un 3, un 5 y un 8.']],
+ej:[['Practiquemos: define tu termómetro','Cambia el rubro por el tuyo.','Ayúdame a definir un termómetro de 1 a 10 para medir la reputación de una pastelería local. Explica qué significa 3, 5 y 8 y qué fuentes revisarías.']]});
+L('Caso 2: informe resumen SII',7,'Una skill puede incluir reglas de seguridad y varios formatos de entrega.',{c:[
+['Qué hace','Resume ingresos, gastos, IVA y PPM de una empresa desde Mi SII, solo en modo lectura.','revisas cuánto vendiste sin modificar nada.'],
+['Salida','Informe extenso en PDF, versión en láminas, o ambos.','láminas para explicar al dueño del negocio.'],
+['Seguridad','La clave la ingresa la persona; nunca se escribe en el chat.','tú inicias sesión y después pides el resumen.']],
+ej:[['Practiquemos: reglas de seguridad','Pide las reglas para una tarea tuya con datos delicados.','Quiero crear una skill que resuma ventas y gastos de un pequeño negocio. Propón las reglas de seguridad y los dos formatos de entrega.']]});
+L('Cómo crear tu propia skill',9,'Haz la tarea una vez, conviértela en skill, revisa, prueba y mejora.',{c:[
+['Paso 1','Haz la tarea una vez con Claude, conversando, hasta lograr el resultado.','armas juntos el acta de una reunión.'],
+['Paso 2','Pide que la convierta en skill.','«Convierte lo que hicimos en una skill reutilizable».'],
+['Paso 3','Revisa nombre, descripción y pasos.','agregas que siempre liste responsables y plazos.'],
+['Pasos 4 y 5','Guárdala, pruébala con un caso nuevo y mejórala.','la usas con la reunión siguiente.']],
+form:{title:'Arma tu skill',f:[['nom','Nombre','acta-reunion'],['cua','Cuándo usarla','Cuando pida el acta de una reunión'],['pas','Pasos','Resumir temas, acuerdos, responsables y plazos'],['for','Formato de salida','Una página con tabla de acuerdos']],
+t:[['nom','Crea una skill llamada '],['cua','Debe usarse '],['pas','Pasos que debe seguir: '],['for','Formato de salida: ']],end:'Antes de guardarla, muéstrame el borrador y pregúntame lo que falte.'}});
+L('Práctica',5,'Convierte una tarea que repites en una skill.',{tqt:'Paso 1: ¿cuál conviertes primero?',tq:[
+['Para partir',['Una tarea corta que haces cada mes','Tu proyecto más complejo del año'],0,'Una tarea corta se prueba y mejora rápido.']],
+ej:[['Paso 2: tu skill','Cambia la tarea por la tuya.','Cada mes envío un reporte a mi cliente. Hazme las preguntas necesarias y luego escribe las instrucciones de una skill para hacerlo siempre igual.']],cal:['Preguntas','Pasos','Formato']});
+
+mod('Integraciones: Excel, PowerPoint, conectores y Chrome','');
+L('Tipos de integración',7,'Claude dentro de las aplicaciones donde ya trabajas, sin copiar y pegar.',{c:[
+['Complementos','Claude dentro de la app abierta.','en Excel explica una fórmula de tu planilla.'],
+['Conectores','Claude lee o actúa en servicios externos que autorizas.','busca un contrato en tu Google Drive.'],
+['Navegador','Claude en Chrome navega sitios web por ti.','reúne ofertas de un portal en una tabla.'],
+['MCP','Estándar abierto que conecta a Claude con apps y datos; cada conector se autoriza con tu cuenta.','activas Canva en Configuración y aceptas el acceso.']],
+tqt:'¿Qué integración usarías?',tq:[
+['Entender la columna F de tu planilla abierta',['Complemento','Navegador'],0,'Trabaja dentro de Excel.'],
+['Encontrar un informe guardado en Drive',['Conector','Complemento'],0,'El conector lee tu Drive.'],
+['Revisar precios en varios sitios web',['Conector','Navegador'],1,'Claude en Chrome recorre los sitios.']]});
+L('Ejemplos por integración',10,'Un caso concreto para cada una.',{c:[
+['PowerPoint','Convierte un informe en 6 láminas ejecutivas.','abre primero tu plantilla.'],
+['Google Drive','Resume las cláusulas de pago de un contrato.','nombra el cliente y pide la versión más reciente.'],
+['Gamma o Canva','Carrusel de LinkedIn con 5 hallazgos.','usa los colores de tu marca.'],
+['Buffer','Programa 3 publicaciones.','revisa el texto: programar es publicar.'],
+['Chrome','Ofertas de LinkedIn en Atacama a una tabla.','Claude pide permiso en acciones sensibles.']],
+ej:[['Practiquemos: tu planilla','Describe tu planilla, sin datos personales.','Tengo una planilla con fecha, producto y monto. Explica cómo calcular las ventas por mes y qué gráfico usar para ver la tendencia.']]});
+L('Flujo combinado',7,'De un informe a una publicación, con tu revisión en cada paso.',{c:[
+['1 · Drive','Buscar el informe del cliente.','«informe de ventas de noviembre».'],
+['2 · Claude','Resumir los 5 hallazgos.','revisas que las cifras coincidan.'],
+['3 · Canva o Gamma','Crear el carrusel.','una idea por lámina.'],
+['4 · Buffer','Programar la publicación.','lees todo antes de programar.']],
+tqt:'Ordena el flujo',tq:[
+['¿Qué va primero?',['Crear el carrusel','Buscar el informe'],1,'Sin el informe no hay contenido.'],
+['¿Qué haces antes de programar?',['Revisar el texto y las cifras','Nada'],0,'Lo programado se publica.']],
+ej:[['Practiquemos: del informe al carrusel','Cambia los hallazgos por los tuyos.','Convierte estos hallazgos inventados en un carrusel de 5 láminas para LinkedIn: las ventas subieron 8%, el producto más pedido fue el pan de pascua, los sábados venden más, llegaron 12 clientes nuevos y falta stock de envases.']]});
+L('Práctica',5,'Elige un caso y pruébalo.',{tqt:'Paso 1: ¿con cuál conviene partir?',tq:[
+['Tu primer conector',['Drive, para leer un archivo','Buffer, para publicar de inmediato'],0,'Leer tiene menos riesgo que publicar.']],
+ej:[['Paso 2: planifica tu integración','Describe tu caso.','Quiero conectar Google Drive para resumir un documento de mi negocio. Dime los pasos, los permisos que debo revisar y cómo verificar el resultado.']],cal:['Claridad','Seguridad','Utilidad']});
+
+mod('Proyecto final: implementa una tarea real','');
+L('Pasos',9,'Aplica lo aprendido a una tarea real de tu trabajo.',{c:[
+['1 · Elige la tarea','Repetitiva, de más de 1 hora y con resultado claro.','la cobranza de fin de mes.'],
+['2 · Elige la herramienta','Agente para carpetas; skill si se repite igual; complemento o conector si ocurre en Excel, PowerPoint, Drive o redes.','agente para leer boletas.'],
+['3 · Ejecútala','Una vez con Claude, anotando qué corregiste.','faltaba la columna de vencimiento.'],
+['4 · Mide','Tiempo antes y tiempo con IA.','de 120 a 30 minutos.'],
+['5 · Ajusta y repite','Hasta que se use sin correcciones mayores.','el segundo mes sale casi listo.']],calc:true});
+L('Ideas de proyecto',7,'Elige uno o adapta el tuyo.',{c:[
+['Control de pagos','Agente: planilla mensual con morosos marcados.','Módulo 3.'],
+['Informe de reputación','Skill: informe con termómetro 1 a 10.','Módulo 4.'],
+['Resumen tributario','Skill: informe SII en PDF o láminas.','Módulo 4.'],
+['Propuesta comercial','PowerPoint o Gamma: 8 láminas.','Módulos 2 y 5.'],
+['Difusión de resultados','Canva y Buffer: carrusel programado.','Módulo 5.'],
+['Búsqueda de oportunidades','Claude en Chrome: tabla semanal de ofertas.','Módulo 5.']],
+form:{title:'Arma tu proyecto',f:[['tar','Tarea que elegiste','La cobranza de fin de mes'],['her','Herramienta','Agente con una carpeta de boletas'],['res','Resultado esperado','Planilla con pagos pendientes'],['med','Cómo sabrás que funcionó','Tardar menos de 30 minutos']],
+t:[['tar','Mi proyecto es: '],['her','Quiero usar: '],['res','El resultado esperado es: '],['med','Sabré que funcionó si: ']],end:'Propón un plan en 5 pasos, los riesgos y cómo revisar el resultado. Pregúntame lo que falte.'}});
+L('Criterios para saber que funcionó',5,'Usable, más rápido y repetible.',{c:[
+['Usable','El resultado se puede usar con un cliente real.','lo envías sin rehacerlo.'],
+['Más rápido','La tarea toma menos tiempo que antes.','45 minutos en vez de 2 horas.'],
+['Repetible','Puedes repetirla sin explicar todo desde cero.','tienes la instrucción o skill guardada.']],
+tqt:'¿Funcionó?',tq:[
+['Tardaste menos, pero tuviste que rehacer todo',['Sí','Todavía no'],1,'No es usable.'],
+['Se usa sin cambios mayores, toma la mitad y ya la repetiste',['Sí','Todavía no'],0,'Cumple los tres criterios. La IA propone, tú validas.']]});
+
+
+M.forEach((m,i)=>m.L.forEach((l,j)=>l.t=W[i].l[j].t));
+let S={ans:{},at:'0-0'};
+try{Object.assign(S.ans,JSON.parse(localStorage.getItem('ppia-respuestas')||'{}'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem('ppia-respuestas',JSON.stringify(S.ans))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const field=(k,label,tag='textarea')=>`<label for="f-${k}">${label}</label>`+(tag==='input'?`<input id="f-${k}" data-k="${k}" value="${esc(S.ans[k]||'')}">`:`<textarea id="f-${k}" data-k="${k}">${esc(S.ans[k]||'')}</textarea>`);
+const PARTS=[['rol','Rol','Vendedora experta en productos caseros'],['ctx','Contexto','Vendo mermeladas en la feria de Vallenar a familias y turistas'],['tar','Tarea','Escribir una publicación para ofrecer mi mermelada de damasco'],['for','Formato','Máximo 80 palabras, tono alegre, para Instagram'],['mat','Material','Frasco de 250 g a $3.500, sin preservantes, entrega los sábados']];
+const EMPTY='Tu instrucción aparecerá aquí a medida que escribas.';
+const built=()=>{const v=k=>(S.ans['b-'+k]||'').trim().replace(/[.\s]+$/,'');if(!PARTS.some(([k])=>v(k)))return'';
+ const t=[['rol','Actúa como '],['ctx','Contexto: '],['tar','Tu tarea: '],['for','Formato de la respuesta: '],['mat','Usa este material: ']].filter(([k])=>v(k)).map(([k,h])=>h+v(k)+'.');
+ return t.concat('Antes de entregar:\n- Escribe en lenguaje claro, pensando en quien lo va a leer.\n- No inventes precios, fechas ni cifras. Si falta un dato importante, pregúntamelo.\n- Entrega el texto listo para usar y agrega al final una sugerencia para mejorarlo.').join('\n\n')};
+function proposal(){
+ const v=k=>(S.ans['b-'+k]||'').trim().replace(/[.\s]+$/,'');
+ if(!PARTS.some(([k])=>v(k)))return'';
+ const low=s=>/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(s)?s[0].toLowerCase()+s.slice(1):s, fix=[];
+ const rol=v('rol'),ctx=v('ctx'),tar=v('tar'),mat=v('mat');let f=v('for');
+ if(!rol)fix.push('Falta el rol: di desde qué experiencia debe responder.');
+ if(ctx.split(/\s+/).filter(Boolean).length<10)fix.push('El contexto quedó corto: agrega a quién le hablas y qué quieres lograr.');
+ if(!tar)fix.push('Falta la tarea: parte con un verbo claro, como redacta, resume o propone.');
+ const extra=[];
+ if(!/\d/.test(f)){extra.push('de máximo [cuántas palabras]');fix.push('Faltaba el largo: indica un máximo de palabras.')}
+ if(!/tono|formal|cercan|alegre|amable|serio/i.test(f)){extra.push('en tono [cercano o formal]');fix.push('Faltaba el tono.')}
+ f=[f?low(f):'[tipo de texto: mensaje, correo o publicación]',...extra].join(', ');
+ const vago=mat&&!/\d/.test(mat);
+ if(vago)fix.push('El material no trae datos concretos: agrega nombres, fechas, lugar o cifras.');
+ if(!mat)fix.push('Falta el material: entrega precios, fechas o datos reales para que no invente.');
+ const text=['Actúa como '+(rol?low(rol):'[tu rol: por ejemplo, vendedora experta en productos caseros]')+'.',
+  'Esta es mi situación: '+(ctx?low(ctx):'[quién eres y dónde estás]')+'.'+(ctx.split(/\s+/).filter(Boolean).length<10?' Le hablo a [quién] y quiero lograr [qué].':''),
+  'Necesito tu ayuda para lo siguiente: '+(tar?low(tar):'[qué debe hacer, con un verbo claro]')+'.',
+  'Entrégalo así: '+f+'.',
+  'Usa solo estos datos: '+(mat?low(mat):'[precios, fechas o productos reales]')+'.'+(vago?' Además: [nombres, fecha, lugar o cifras].':''),
+  'Si te falta información importante, hazme preguntas antes de escribir.'].join('\n\n');
+ return `<p class="pt">Propuesta mejorada</p><p>${esc(text)}</p><button type="button" data-copy="${esc(text)}">Copiar propuesta</button>${fix.length?`<p class="pt">Qué conviene completar</p><ul>${fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+}
+const resBlock=c=>`<div id="res" hidden><p id="msg" aria-live="polite"></p><div class="acts">${AI.map(([n])=>`<a class="ai" data-ai="${n}" target="_blank" rel="noopener">Ver respuesta en ${n}</a>`).join('')}</div>${field(c,'¿Qué cambió entre las tres respuestas?')}</div>`;
+const AI=[['ChatGPT','https://chatgpt.com/?q='],['Gemini','https://gemini.google.com/app'],['Copilot','https://copilot.microsoft.com/?q=']];
+const askBox=t=>`${field('q',esc(t))}<p><button type="button" class="pri" id="ask">Hacer pregunta</button></p>${resBlock('cmp')}`;
+const OPTS=['Sí, lo subo','No lo subo','Solo sin datos personales'];
+const verdict=(c,x)=>x===undefined?'':(x===c[1]?'<strong class="good">✓ Correcto.</strong> ':'<strong class="bad">✗ No es la mejor opción.</strong> La respuesta es «'+OPTS[c[1]]+'». ')+esc(c[2]);
+const TOOLS=[
+['Claude','Documentos largos, redacción y análisis','https://claude.ai/new?q=',q=>`${q}.\n\nContexto: [quién eres y para quién es].\nFormato: [largo, tono y forma].\nUsa solo los datos que te entrego: [pega el texto o adjunta el archivo]. Si falta algo, pregúntame antes.`],
+['ChatGPT','Ideas, imágenes y borradores rápidos','https://chatgpt.com/?q=',q=>`Actúa como [rol experto en el tema]. ${q}. Dame 3 versiones distintas, en tono [cercano o formal], de máximo [cuántas] palabras, y dime cuál recomiendas.`],
+['Gemini','Gmail, Drive y Docs','https://gemini.google.com/app',q=>`Con los correos o archivos de Google sobre [tema exacto]: ${q}. Indica de qué correo o archivo sale cada dato y entrégalo listo para revisar.`],
+['Copilot','Teams, Outlook, Word y Excel','https://copilot.microsoft.com/?q=',q=>`Con el archivo o la reunión [nombre]: ${q}. Entrega una tabla con acuerdos, responsables y plazos.`],
+['Perplexity','Investigar con fuentes','https://www.perplexity.ai/search?q=',q=>`${q}. Busca información actual sobre [lugar o tema], cita cada fuente con enlace y fecha, y separa lo confirmado de lo que no.`],
+['NotebookLM','Responder solo con tus documentos','https://notebooklm.google.com/',q=>`Usando solo las fuentes que subí: ${q}. Indica el documento de cada dato; si no está en las fuentes, dilo.`],
+['Napkin AI','Convertir texto en diagrama','https://app.napkin.ai/',q=>`${q}:\n1. [primer paso]\n2. [segundo paso]\n3. [tercer paso]\n(Napkin trabaja con el texto que pegas: escribe el contenido, no solo la orden.)`],
+['Gamma','Presentaciones','https://gamma.app/',q=>`Crea una presentación de [cuántas] láminas. Objetivo: ${q}. Público: [quién]. Tono: [cercano o formal]. Usa solo estos datos reales: [datos].`]];
+const DEF='Redacta una invitación a una feria de emprendedores';
+const toolCards=()=>{const q=(S.ans.tool??DEF).trim().replace(/[.\s]+$/,'');if(!q)return'<p>Escribe tu instrucción para ver cómo pedirla.</p>';
+ return TOOLS.map(([n,uso,u,f])=>{const t=f(q);return `<div class="pr"><p class="tn">${n}<small>${uso}</small></p><p class="tp">${esc(t)}</p><div class="acts"><button type="button" data-copy="${esc(t)}">Copiar</button><a class="ai" target="_blank" rel="noopener" href="${esc(u.endsWith('=')?u+encodeURIComponent(t):u)}">Abrir ${n}</a></div></div>`}).join('')};
+const score=()=>{const d=['Tono','Precisión','Formato'].map((c,n)=>[c,S.ans['c'+S.at+'-'+n]]).filter(x=>x[1]);if(!d.length)return'';
+ const w={};d.forEach(([c,a])=>(w[a]=w[a]||[]).push(c.toLowerCase()));
+ return 'En tu prueba: '+Object.entries(w).map(([a,c])=>`<strong>${a}</strong> fue mejor en ${c.join(' y ')}`).join('; ')+'.'};
+const tqv=(c,x)=>x===undefined?'':(x===c[2]?'<strong class="good">✓ Correcto.</strong> ':'<strong class="bad">✗ Hay una mejor.</strong> La respuesta es '+c[1][c[2]]+'. ')+c[3];
+const formText=F=>{const v=k=>(S.ans['g'+S.at+'-'+k]||'').trim().replace(/[.\s]+$/,'');if(!F.f.some(x=>v(x[0])))return'';return F.t.filter(x=>v(x[0])).map(x=>x[1]+v(x[0])+'.').concat(F.end).join('\n\n')};
+const formOut=F=>{const t=formText(F),miss=F.f.filter(x=>!(S.ans['g'+S.at+'-'+x[0]]||'').trim()).map(x=>x[1].toLowerCase());
+ return `<div class="out">${esc(t||'Tu instrucción aparecerá aquí a medida que escribas.')}</div>${t&&miss.length?`<p class="note">Para mejorarla, completa: ${esc(miss.join(', '))}.</p>`:''}`};
+const cur=()=>{const [i,j]=S.at.split('-').map(Number);return W[i].l[j]};
+const calcText=()=>{const a=Number(S.ans.antes),d=Number(S.ans.despues),v=Number(S.ans.veces);if(!(a>0&&d>=0&&v>0)||S.ans.despues===undefined||S.ans.despues==='')return'Completa los tres datos.';
+ const m=(a-d)*v;return m>0?`Ahorras ${m} minutos al mes (${(m/60).toFixed(1).replace('.',',')} horas).`:'Todavía no hay ahorro: ajusta la instrucción y vuelve a medir.'};
+const G=id=>document.getElementById(id);
+const LS=[];M.forEach((m,i)=>m.L.forEach((l,j)=>LS.push({m:i,j,id:`l-${i+1}-${j+1}`})));
+const total=LS.length, mins=M.reduce((a,m)=>a+m.L.reduce((b,l)=>b+l.d,0),0);
+const NX={'l-3-5':'res-1','l-6-3':'res-2'},PV={'l-4-1':'res-1'};
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('ppia-avance')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ppia-avance',JSON.stringify([...done]))}catch(e){}};
+const $=s=>document.querySelector(s), main=$('#main'), nav=$('#nav');
+let open=new Set([0]);
+
+function modPct(i){const n=M[i].L.length;let c=0;M[i].L.forEach((l,j)=>done.has(`l-${i+1}-${j+1}`)&&c++);return [c,n]}
+function prog(){const c=LS.filter(x=>done.has(x.id)).length;$('#ptxt').textContent=`${c} de ${total} lecciones · ${Math.round(c/total*100)}%`;$('#pbar').style.width=c/total*100+'%'}
+
+const SP=(id,t,c)=>`<div class='sp'><button data-go='${id}' class='${c==id?'on':''}'>${t}</button></div>`;
+const PH=(n,t)=>`<div class='part'><b>Parte ${n}</b><span>${t}</span></div>`;
+function drawNav(cur){
+ nav.innerHTML=M.map((m,i)=>{const [c,n]=modPct(i);return (i==0?PH(1,'Módulos 1 a 3'):i==3?SP('res-1','Resumen de la Parte 1',cur)+PH(2,'Módulos 4 a 6'):'')+`<div class="mod"><button class="mh" data-mod="${i}" aria-expanded="${open.has(i)}"><i class="num ${c==n?'done':''}">${i+1}</i><span>${m.t}<small>${c} de ${n} completadas</small></span></button>
+ ${open.has(i)?`<ol>${m.L.map((l,j)=>{const id=`l-${i+1}-${j+1}`;return `<li><button data-go="${id}" class="${cur==id?'on':''}"><i class="ck ${done.has(id)?'y':''}"></i>${i+1}.${j+1} ${l.t}<em>${l.d} min</em></button></li>`}).join('')}</ol>`:''}</div>`}).join('')+
+ SP('res-2','Resumen de la Parte 2',cur)+SP('todo','Todo lo que aprendiste',cur)+`<div class="extra"><button data-go="cierre">Cierre del curso</button></div>`;
+}
+
+function home(){
+ const c=LS.filter(x=>done.has(x.id)).length, next=LS.find(x=>!done.has(x.id));
+ main.innerHTML=`<div class="hero"><img src="img/portada.jpg" alt="Portada del curso Primeros pasos con IA, de las herramientas a los agentes"></div>
+ <div class="lead"><div><h1>Primeros pasos con IA: de las herramientas a los agentes</h1>
+ <p>Curso práctico para pasar de usar la IA como chat ocasional a integrarla en tareas reales: informes, correos, reuniones, presentaciones, planillas y búsqueda de información. Para profesionales y asesores sin formación técnica previa.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" data-go="${next?next.id:'cierre'}">${c?'Continuar donde quedé':'Comenzar el curso'}</button>${c?'<button class="btn sec" id="reset">Reiniciar avance</button>':''}</div></div>
+ <div class="facts"><div><b>6</b><span>módulos</span></div><div><b>${total}</b><span>lecciones</span></div><div><b>${Math.round(mins/60*10)/10} h</b><span>de contenido</span></div></div></div>
+ <div class="mods">${M.map((m,i)=>{const [c,n]=modPct(i);return `<button class="mc" data-go="l-${i+1}-1"><small>Módulo ${i+1}</small><h3>${m.t}</h3><p>${m.s}</p><span class="st">${n} lecciones · ${m.L.reduce((a,l)=>a+l.d,0)} min</span><div class="bar"><i style="width:${c/n*100}%"></i></div></button>`}).join('')}</div>`;
+ const r=$('#reset');if(r)r.onclick=()=>{done.clear();save();route()};
+}
+
+function lesson(id){
+ const k=LS.findIndex(x=>x.id==id), x=LS[k], m=M[x.m], l=m.L[x.j], mi=x.m+1;
+ const prev=LS[k-1], next=LS[k+1], isDone=done.has(id);
+ S.at=`${x.m}-${x.j}`;
+ const extra=(()=>{const [i,j]=[x.m,x.j],k=S.at,l=W[i].l[j];let h='';
+ if(l.p)h+=`<h2>${esc(l.ph||'Prompts para copiar')}</h2>`+l.p.map(x=>`<div class="pr"><blockquote>${esc(x)}</blockquote><button type="button" data-copy="${esc(x)}">Copiar</button></div>`).join('');
+ if(l.note)h+=`<p class="small">${esc(l.note)}</p>`;
+ if(l.builder)h+=`<div class="card ex"><h2 style="margin-top:0">Arma tu instrucción</h2><p>Completa cada parte con tu negocio o tu trabajo. El ejemplo de cada una te guía.</p>${PARTS.map(([a,b,ex],n)=>`<div class="step"><label for="f-b-${a}">${n+1}. ${b}</label><p class="hint" id="h-${a}">Ejemplo: ${esc(ex)}</p><textarea class="short" id="f-b-${a}" data-k="b-${a}" aria-describedby="h-${a}">${esc(S.ans['b-'+a]||'')}</textarea></div>`).join('')}<h2>Tu instrucción</h2><div class="out"><div id="out">${esc(built()||EMPTY)}</div><div id="prop">${proposal()}</div></div><p><button type="button" class="btn" id="cb">Consultar a las 3 IA</button></p>${resBlock('cmp3')}</div>`;
+ if(l.quiz)h+=`<div class="card ex"><h2 style="margin-top:0">¿Lo subirías o no?</h2><p>Piensa en tu cuenta personal de un asistente de IA. Elige una respuesta en cada caso.</p>${l.quiz.map((c,n)=>`<fieldset class="case"><legend>${esc(c[0])}</legend><div class="acts">${OPTS.map((o,x)=>`<button type="button" data-q="${n}" data-o="${x}" aria-pressed="${S.ans['z'+n]===x}">${o}</button>`).join('')}</div><p class="fb" id="fb${n}" aria-live="polite">${verdict(c,S.ans['z'+n])}</p></fieldset>`).join('')}</div>`;
+ if(l.tools)h+=`<div class="card ex"><h2 style="margin-top:0">Tu instrucción</h2><label for="f-tool">Escribe qué necesitas, en una frase</label><textarea id="f-tool" data-k="tool">${esc(S.ans.tool??DEF)}</textarea></div><h2 class="sub">Así conviene pedirlo en cada IA</h2><p class="note">Los [espacios] son datos que debes completar.</p><div id="tools">${toolCards()}</div>`;
+ if(l.form)h+=`<div class="card ex" data-box="f"><h2 style="margin-top:0">${esc(l.form.title)}</h2>${l.form.f.map(([a,b,x])=>`<div class="step"><label for="f-g${a}">${esc(b)}</label><p class="hint">Ejemplo: ${esc(x)}</p><textarea class="short" id="f-g${a}" data-k="g${k}-${a}">${esc(S.ans['g'+k+'-'+a]||'')}</textarea></div>`).join('')}<h2>Tu instrucción</h2><div id="fo">${formOut(l.form)}</div><p><button type="button" class="btn" data-run="f">Consultar a las 3 IA</button></p><div class="res" hidden><p class="msg" aria-live="polite"></p><div class="acts">${AI.map(([a])=>`<a class="ai" data-ai="${a}" target="_blank" rel="noopener">Ver respuesta en ${a}</a>`).join('')}</div></div></div>`;
+ if(l.calc)h+=`<div class="card ex"><h2 style="margin-top:0">Calcula tu ahorro</h2>${[['antes','Minutos que te toma hoy'],['despues','Minutos con IA'],['veces','Veces al mes']].map(([a,b])=>`<label for="f-${a}">${b}</label><input id="f-${a}" type="number" min="0" inputmode="numeric" data-k="${a}" value="${esc(S.ans[a]??'')}">`).join('')}<p class="fb" id="calc" aria-live="polite">${calcText()}</p></div>`;
+ if(l.tq)h+=`<div class="card ex"><h2 style="margin-top:0">${esc(l.tqt)}</h2>${l.tq.map((c,n)=>`<fieldset class="case"><legend>${esc(c[0])}</legend><div class="acts">${c[1].map((o,x)=>`<button type="button" data-tq="${n}" data-o="${x}" aria-pressed="${S.ans['t'+S.at+'-'+n]===x}">${o}</button>`).join('')}</div><p class="fb" id="tf${n}" aria-live="polite">${tqv(c,S.ans['t'+S.at+'-'+n])}</p></fieldset>`).join('')}</div>`;
+ if(l.ej)h+=l.ej.map(([t,d,x],n)=>`<div class="card ex" data-box="${n}"><h2 style="margin-top:0">${esc(t)}</h2><label for="f-e${k}-${n}">${esc(d)}</label><textarea id="f-e${k}-${n}" data-k="e${k}-${n}">${esc(S.ans['e'+k+'-'+n]??x)}</textarea><p><button type="button" class="btn" data-run="${n}">Consultar a las 3 IA</button></p><div class="res" hidden><p class="msg" aria-live="polite"></p><div class="acts">${AI.map(([a])=>`<a class="ai" data-ai="${a}" target="_blank" rel="noopener">Ver respuesta en ${a}</a>`).join('')}</div></div></div>`).join('');
+ if(l.cal)h+=`<div class="card ex"><h2 style="margin-top:0">Paso 3: elige la mejor respuesta</h2>${l.cal.map((c,n)=>`<fieldset class="case"><legend>Mejor ${c.toLowerCase()}</legend><div class="acts">${AI.map(([a])=>`<button type="button" data-cal="${n}" data-a="${a}" aria-pressed="${S.ans['c'+S.at+'-'+n]===a}">${a}</button>`).join('')}</div></fieldset>`).join('')}<p class="fb" id="score" aria-live="polite">${score()}</p></div>`;
+ if(l.task)h+=`<div class="card ex"><h2 style="margin-top:0">Practiquemos</h2>${l.ask?askBox(l.task):field(k,esc(l.task))}</div>`;
+ if(l.sheet)h+=`<div class="card ex"><h2 style="margin-top:0">Hoja de trabajo</h2>${field('s1','Tarea elegida','input')}${field('s2','Herramienta','input')}${field('s3','Tiempo antes','input')}${field('s4','Tiempo con IA','input')}${field('s5','Qué corregí')}</div>`;
+ return h})();
+ const y=W[x.m].l[x.j];
+ main.innerHTML=`<div class="crumb"><b>Módulo ${mi}</b> · ${m.t}</div>
+ <h1 class="ltitle">${mi}.${x.j+1} ${l.t}</h1>
+ <div class="meta"><span>Lección de ${l.d} min</span><span>Lección ${k+1} de ${total}</span>${isDone?'<span class="done-tag">Completada</span>':''}</div>
+ <div class="player"><div class="slides" id="sl">${l.sl.map(n=>`<figure><img src="img/l${mi}-${n}.jpg" alt="Módulo ${mi}, lámina ${n}"></figure>`).join('')}</div>
+ <div class="pctl"><button id="sp" aria-label="Lámina anterior">‹</button><span id="sn">Lámina ${l.sl[0]}</span><button id="sx" aria-label="Lámina siguiente">›</button></div></div>
+ <div class="cols"><div>
+  ${l.pra?`<div class="card prac" style="margin-bottom:20px"><h2>Práctica guiada</h2><p style="margin:0">${esc(y.lead)}</p></div>`:''}
+  <div class="card"><h2>${l.pra?'Para hacerla bien':'Lo que aprendes'}</h2><ul class="pts">${(y.c||l.p).map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}${p[2]?`<span class="ejm"><strong>Ejemplo:</strong> ${esc(p[2])}</span>`:''}</li>`).join('')}</ul>
+  ${l.q?`<p class="quote">“${l.q}”</p>`:''}
+  </div>
+  ${l.pr&&!(x.m==0&&x.j==2)?`<div class="card" style="margin-top:20px"><h2>Prompt para copiar</h2><div class="prompt"><span id="ptx">${l.pr}</span><br><button id="cp">Copiar prompt</button></div><p class="small">Reemplaza los datos (cliente, carpeta, fecha) por los tuyos. La IA propone, tú validas.</p></div>`:''}
+  ${extra}
+ </div>
+ <aside class="side"><div class="card"><h3>Material del módulo ${mi}</h3><p class="small" style="margin:0">Ficha PDF A4 con los conceptos, prompts y la práctica del módulo.</p>
+ <button class="ficha" id="fi" aria-label="Ver ficha del módulo ${mi}"><img src="img/ficha-${mi}.jpg" alt=""></button>
+ ${l.fi?`<p class="small" style="margin-bottom:0">En esta lección puedes descargar esta ficha.</p>`:''}</div>
+ <div class="card" style="margin-top:16px"><h3>En este módulo</h3><ul class="pts">${m.L.map((y,j)=>`<li style="font-size:14.5px">${done.has(`l-${mi}-${j+1}`)?'✓ ':''}${mi}.${j+1} ${y.t}</li>`).join('')}</ul></div></aside></div>
+ <div class="foot"><button class="btn sec" data-go="${PV[id]||(prev?prev.id:'inicio')}">‹ ${prev?'Anterior':'Inicio'}</button>
+ <button class="btn" id="mk">${isDone?'Siguiente lección ›':'Marcar como completada y continuar ›'}</button></div>`;
+ const sl=$('#sl'),figs=sl.children;let cur=0;
+ const show=i=>{cur=Math.max(0,Math.min(figs.length-1,i));sl.scrollTo({left:sl.clientWidth*cur,behavior:'smooth'});$('#sn').textContent=`Lámina ${l.sl[cur]}${figs.length>1?` · ${cur+1} de ${figs.length}`:''}`};
+ $('#sp').onclick=()=>show(cur-1);$('#sx').onclick=()=>show(cur+1);show(0);
+ sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!=cur){cur=i;$('#sn').textContent=`Lámina ${l.sl[cur]}${figs.length>1?` · ${cur+1} de ${figs.length}`:''}`}},{passive:true});
+ document.onkeydown=e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA'||$('#dlg').open)return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)};
+ $('#fi').onclick=()=>{$('#dt').textContent=`Ficha · Módulo ${mi}`;$('#dimg').src=`img/ficha-${mi}.jpg`;$('#dlg').showModal()};
+ const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(l.pr);cp.textContent='Copiado'}catch(e){cp.textContent='Selecciona el texto para copiar'}};
+ $('#mk').onclick=()=>{done.add(id);save();location.hash=NX[id]||(next?next.id:'cierre')};
+ open.add(x.m);
+}
+
+const RES=[[0,2,'Resumen de la Parte 1','Módulos 1, 2 y 3','Repasa con calma lo visto en los módulos 1, 2 y 3 antes de seguir con la Parte 2.','l-3-5','l-4-1','Continuar con la Parte 2 ›'],[3,5,'Resumen de la Parte 2','Módulos 4, 5 y 6','Repasa lo visto en los módulos 4, 5 y 6 y comprueba que puedes aplicarlo a una tarea real.','l-6-3','todo','Ver todo lo que aprendiste ›']];
+function resumen(n){
+ const [a,b,t,sub,intro,pv,nx,nt]=RES[n];
+ let h=`<div class='crumb'><b>Pausa y repaso</b> · ${sub}</div><h1 class='ltitle'>${t}</h1><div class='card prac' style='margin:14px 0 0'><h2>Haz una pausa</h2><p style='margin:0'>${intro}</p></div>`;
+ for(let i=a;i<=b;i++){
+  h+=`<section class='card rs'><h2>Módulo ${i+1} · ${esc(M[i].t)}</h2><p class='small'>${esc(M[i].s)}</p>`;
+  M[i].L.forEach((l,j)=>{const y=W[i].l[j];
+   h+=`<h3>${i+1}.${j+1} ${esc(l.t)}</h3>`;
+   if(l.pra)h+=`<p style='margin:0'><b>Práctica:</b> ${esc(l.pra)}</p>`;
+   else{h+=`<ul class='pts'>${(y.c||l.p).map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}</li>`).join('')}</ul>`;if(l.q&&!/^Gracias/.test(l.q))h+=`<p class='quote'>“${esc(l.q)}”</p>`}
+  });
+  h+='</section>';
+ }
+ main.innerHTML=h+`<div class='foot'><button class='btn sec' data-go='${pv}'>‹ Anterior</button><button class='btn' data-go='${nx}'>${nt}</button></div>`;
+}
+function todo(){
+ const c=LS.filter(x=>done.has(x.id)).length,pc=Math.round(c/total*100);
+ let h=`<div class='crumb'><b>Resumen general</b></div><h1 class='ltitle'>Todo lo que aprendiste</h1><div class='card prac' style='margin:14px 0 0'><h2>Tu avance: ${c} de ${total} lecciones · ${pc}%</h2><div class='bar' style='width:100%;margin-top:10px'><i style='width:${pc}%'></i></div><p style='margin:10px 0 0'>${M.length} módulos, ${total} lecciones y ${mins} minutos de contenido.</p></div>`;
+ M.forEach((m,i)=>{const [d,n]=modPct(i);
+  h+=`<section class='card rs'><h2>Módulo ${i+1} · ${esc(m.t)}</h2><p class='small'>${d} de ${n} lecciones completadas</p><ul class='pts tdl'>${m.L.map((l,j)=>{const id=`l-${i+1}-${j+1}`;return `<li><span class='${done.has(id)?'okm':'small'}'>${done.has(id)?'✓':'○'}</span><div><button class='lk' data-go='${id}'>${i+1}.${j+1} ${esc(l.t)}</button><span class='ejm'>${esc(W[i].l[j].lead)}</span></div></li>`}).join('')}</ul></section>`});
+ main.innerHTML=h+`<div class='foot'><button class='btn sec' data-go='res-2'>‹ Resumen de la Parte 2</button><button class='btn' data-go='cierre'>Ir al cierre del curso ›</button></div>`;
+}
+function cierre(){
+ const c=LS.filter(x=>done.has(x.id)).length, faltan=LS.filter(x=>!done.has(x.id));
+ main.innerHTML=`<div class="end"><div><h1>${c==total?'Completaste el curso':'Cierre del curso'}</h1>
+ <p>${c==total?'Recorriste las 26 lecciones. Ahora aplica tu proyecto final a una tarea real y mide el ahorro de tiempo.':`Llevas ${c} de ${total} lecciones. Te faltan ${faltan.length}; puedes volver cuando quieras.`}</p>
+ <div class="path">${['Fundamentos','Asistentes','Agentes','Skills','Integraciones','Proyecto'].map((t,i)=>{const [a,n]=modPct(i);return `<div><b>${t}</b>${a} de ${n}</div>`}).join('')}</div>
+ <p style="margin-top:22px;font:italic 500 24px/1.2 'Cormorant Garamond',serif;color:#F1D883">La IA propone, tú validas.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">${faltan.length?`<button class="btn" data-go="${faltan[0].id}">Ir a la lección pendiente</button>`:''}<button class="btn sec" style="color:#EDE8DC;border-color:#2e475c" data-go="inicio">Volver al inicio</button></div></div>
+ <img src="logo.png" alt="Logo de Asesorías S&R"></div>
+ <h2 style="font-size:30px;margin-top:34px">Tu proyecto funcionó si…</h2>
+ <div class="crit">${[['Es usable','El resultado se puede usar con un cliente real.'],['Es más rápido','La tarea toma menos tiempo que antes.'],['Es repetible','Puedes repetirla sin explicar todo desde cero.']].map(p=>`<div class="card"><h3 style="font-size:22px;color:var(--goldd)">${p[0]}</h3><p style="margin:6px 0 0">${p[1]}</p></div>`).join('')}</div>`;
+}
+
+function route(){
+ const h=location.hash.slice(1)||'inicio';document.onkeydown=null;
+ if(h=='cierre')cierre();else if(h=='res-1')resumen(0);else if(h=='res-2')resumen(1);else if(h=='todo')todo();else if(LS.some(x=>x.id==h))lesson(h);else home();
+ drawNav(h);prog();nav.classList.remove('open');window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go;if(location.hash.slice(1)==t)route();else location.hash=t;return}
+ const mh=e.target.closest('[data-mod]');if(mh){const i=+mh.dataset.mod;open.has(i)?open.delete(i):open.add(i);drawNav(location.hash.slice(1))}
+});
+$('#home').onclick=()=>location.hash='inicio';
+$('#menu').onclick=()=>nav.classList.toggle('open');
+$('#dclose').onclick=()=>$('#dlg').close();
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!b.closest('#main'))return;
+ if(b.dataset.run){const box=b.closest('.card'),q=b.dataset.run==='f'?formText(cur().form):box.querySelector('textarea').value.trim(),r=box.querySelector('.res'),m=r.querySelector('.msg');r.hidden=false;
+  r.querySelectorAll('.ai').forEach(a=>{const u=AI.find(x=>x[0]===a.dataset.ai)[1];a.hidden=!q;if(q)a.href=u.endsWith('=')?u+encodeURIComponent(q):u});
+  if(!q){m.textContent='Primero escribe una instrucción.';return}
+  let ok=true;try{await navigator.clipboard.writeText(q)}catch(x){ok=false}
+  m.textContent=(ok?'Tu instrucción quedó copiada.':'Copia tu instrucción.')+' Abre cada asistente; si no aparece escrita, pégala y envíala.';return}
+ if(b.dataset.q){const [i,j]=S.at.split('-').map(Number),n=Number(b.dataset.q),x=Number(b.dataset.o);S.ans['z'+n]=x;guardar();
+  b.parentElement.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));G('fb'+n).innerHTML=verdict(W[i].l[j].quiz[n],x);return}
+ if(b.id==='ask'||b.id==='cb'){const q=b.id==='cb'?built():(S.ans.q||'').trim();G('res').hidden=false;const m=G('msg');if(!q){m.textContent=b.id==='cb'?'Primero completa al menos una parte.':'Primero escribe tu pregunta.';document.querySelectorAll('.ai').forEach(a=>a.hidden=true);return}
+  document.querySelectorAll('.ai').forEach(a=>{const u=AI.find(x=>x[0]===a.dataset.ai)[1];a.hidden=false;a.href=u.endsWith('=')?u+encodeURIComponent(q):u});
+  let ok=true;try{await navigator.clipboard.writeText(q)}catch(x){ok=false}
+  m.textContent=(ok?(b.id==='cb'?'Tu instrucción quedó copiada.':'Tu pregunta quedó copiada.'):(b.id==='cb'?'Copia tu instrucción.':'Copia tu pregunta.'))+' Abre cada asistente; si no aparece escrita, pégala y envíala.';return}
+ const txt=b.dataset.copy;
+ if(txt!==undefined){const o=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado'}catch(x){b.textContent='Selecciona el texto y cópialo'}setTimeout(()=>b.textContent=o,2000)}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const r=e.target.closest('[data-box]')?.querySelector('.res');if(r)r.hidden=true;S.ans[k]=e.target.value;guardar();if(k[0]==='g'&&G('fo'))G('fo').innerHTML=formOut(cur().form);if(G('calc'))G('calc').textContent=calcText();if(k==='tool')G('tools').innerHTML=toolCards();if(k.startsWith('b-')){G('out').textContent=built()||EMPTY;G('prop').innerHTML=proposal()}if((k==='q'||k.startsWith('b-'))&&G('res'))G('res').hidden=true});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
