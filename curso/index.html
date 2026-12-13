@@ -195,7 +195,7 @@ var g="";try{g=localStorage.getItem("ppia-clave")||""}catch(e){}if(g)chequea(g,t
  <nav id="nav" aria-label="Temario"></nav>
  <main id="main"><p>Cargando el curso…</p></main>
 </div>
-<dialog id="dlg"><div class="dh"><b id="dt">Ficha del módulo</b><button id="dclose">Cerrar</button></div><img id="dimg" alt="Ficha PDF del módulo"></dialog>
+<dialog id="dlg"><div class="dh"><b id="dt">Ficha del módulo</b><a id="dpdf" class="btn" href="#" download style="margin-left:auto;margin-right:10px;text-decoration:none">Descargar PDF</a><button id="dclose">Cerrar</button></div><img id="dimg" alt="Ficha PDF del módulo"></dialog>
 
 <script>
 {
@@ -625,7 +625,7 @@ function lesson(id){
   ${l.pr&&!(x.m==0&&x.j==2)?`<div class="card" style="margin-top:20px"><h2>Prompt para copiar</h2><div class="prompt"><span id="ptx">${l.pr}</span><br><button id="cp">Copiar prompt</button></div><p class="small">Reemplaza los datos (cliente, carpeta, fecha) por los tuyos. La IA propone, tú validas.</p></div>`:''}
   ${extra}
  </div>
- <aside class="side"><div class="card"><h3>Material del módulo ${mi}</h3><p class="small" style="margin:0">Ficha PDF A4 con los conceptos, prompts y la práctica del módulo.</p>
+ <aside class="side"><div class="card"><h3>Material del módulo ${mi}</h3><p class="small" style="margin:0">Ficha PDF A4 con los conceptos, prompts y la práctica del módulo.</p><a class="small" href="pdf/Ficha-Modulo-${mi}.pdf" download style="display:inline-block;margin-top:8px;font-weight:700">Descargar PDF del módulo ${mi}</a>
  <button class="ficha" id="fi" aria-label="Ver ficha del módulo ${mi}"><img src="img/ficha-${mi}.jpg" alt=""></button>
  ${l.fi?`<p class="small" style="margin-bottom:0">En esta lección puedes descargar esta ficha.</p>`:''}</div>
  <div class="card" style="margin-top:16px"><h3>En este módulo</h3><ul class="pts">${m.L.map((y,j)=>`<li style="font-size:14.5px">${done.has(`l-${mi}-${j+1}`)?'✓ ':''}${mi}.${j+1} ${y.t}</li>`).join('')}</ul></div></aside></div>
@@ -636,7 +636,7 @@ function lesson(id){
  $('#sp').onclick=()=>show(cur-1);$('#sx').onclick=()=>show(cur+1);show(0);
  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!=cur){cur=i;$('#sn').textContent=`Lámina ${l.sl[cur]}${figs.length>1?` · ${cur+1} de ${figs.length}`:''}`}},{passive:true});
  document.onkeydown=e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA'||$('#dlg').open)return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)};
- $('#fi').onclick=()=>{$('#dt').textContent=`Ficha · Módulo ${mi}`;$('#dimg').src=`img/ficha-${mi}.jpg`;$('#dlg').showModal()};
+ $('#fi').onclick=()=>{$('#dt').textContent=`Ficha · Módulo ${mi}`;$('#dimg').src=`img/ficha-${mi}.jpg`;$('#dpdf').href=`pdf/Ficha-Modulo-${mi}.pdf`;$('#dlg').showModal()};
  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(l.pr);cp.textContent='Copiado'}catch(e){cp.textContent='Selecciona el texto para copiar'}};
  $('#mk').onclick=()=>{done.add(id);save();location.hash=NX[id]||(next?next.id:'cierre')};
  open.add(x.m);
