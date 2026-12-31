@@ -17,7 +17,7 @@ footer li a{display:flex;align-items:center;min-height:44px}
 .cf p+form,.cf p+.fg{margin-top:22px}
 }
 /* Tabla de valores: en pantallas angostas el precio pasa bajo el servicio */
-@media(max-width:389px){
+@media(max-width:640px){
 .vt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vt,.vt tbody,.vt tr,.vt td{display:block}
 .vt tr:not(.cat) td:first-child{border-bottom:0;padding-bottom:6px}
